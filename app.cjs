@@ -255,6 +255,9 @@ try{
     'Starting enriched scrape...'
   );
 
+  // Preserve the complete event archive from the previous run. The scraper
+  // refreshes only the recent 15-day window and future events, then merges
+  // those updates into this archive so older calendar history is never lost.
   let allEvents = [];
   let currentPage = 1;
 
@@ -931,14 +934,45 @@ try{
 
   }
 
+  // Merge refreshed events into the existing full archive by provider event ID.
+  // New scrape data wins for matching IDs; untouched historical records remain.
+  let archivedEvents = [];
+  try {
+    if (fs.existsSync('all-events.txt')) {
+      const existingRaw = fs.readFileSync('all-events.txt', 'utf8');
+      const parsedExisting = JSON.parse(existingRaw);
+      if (Array.isArray(parsedExisting)) archivedEvents = parsedExisting;
+    }
+  } catch (archiveError) {
+    console.error(
+      'Could not read prior event archive. Refusing to overwrite it with a partial scrape:',
+      archiveError
+    );
+    throw archiveError;
+  }
+
+  const mergedById = new Map();
+  for (const archivedEvent of archivedEvents) {
+    const key = String(archivedEvent?.id || archivedEvent?.url || '').trim();
+    if (key) mergedById.set(key, archivedEvent);
+  }
+  for (const refreshedEvent of allEvents) {
+    const key = String(refreshedEvent?.id || refreshedEvent?.url || '').trim();
+    if (key) mergedById.set(key, refreshedEvent);
+  }
+
+  allEvents = Array.from(mergedById.values());
+
+  console.log(
+    'ARCHIVE MERGE COMPLETE:',
+    'Previously stored:', archivedEvents.length,
+    'Refreshed:', Array.from(mergedById.keys()).length - archivedEvents.length,
+    'Total retained:', allEvents.length
+  );
+
   fs.writeFileSync(
     'all-events.txt',
-
-    JSON.stringify(
-      allEvents,
-      null,
-      2
-    )
+    JSON.stringify(allEvents, null, 2)
   );
 
   if(DEBUG){
