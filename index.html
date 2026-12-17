@@ -9841,8 +9841,16 @@ selectedEvent = event;
 // Load the shared roster counts and find this event's count.
 const rosterCounts = await loadEventRosterCounts();
 
-const rosterInfo = rosterCounts
-  ? rosterCounts.get(String(event?.id))
+// Event data can arrive from the calendar feed or an event object.
+ // Resolve the same provider event ID regardless of which field supplied it.
+const rosterEventId =
+  event?.id ??
+  event?.event_id ??
+  event?.sourceId ??
+  null;
+
+const rosterInfo = rosterCounts && rosterEventId !== null
+  ? rosterCounts.get(String(rosterEventId).trim())
   : null;
 
 if(!departmentContacts.length){
