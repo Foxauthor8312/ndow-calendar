@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
 
   schedule:
-    # Hourly across the Pacific 5 AM–5 PM window year-round.
-    # The time-window guard handles PST/PDT changes.
-    - cron: '0 0-1,12-23 * * *'
+    # Check hourly in UTC; the local-time guard runs every two hours
+    # from 4:00 AM through midnight Pacific, including PST/PDT changes.
+    - cron: '0 * * * *'
 
 jobs:
   update-rosters:
@@ -20,15 +20,23 @@ jobs:
 
       - name: Check Pacific Time Window
         id: time-window
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           hour=$(TZ=America/Los_Angeles date +%H)
+          hour=$((10#$hour))
 
-          if [ "$hour" -ge 5 ] && [ "$hour" -le 17 ]; then
+          # Manual runs are always allowed. Scheduled runs occur at
+          # 4, 6, 8, 10 AM, noon, 2, 4, 6, 8, 10 PM, and midnight.
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             echo "run_sync=true" >> "$GITHUB_OUTPUT"
-            echo "Within the 5 AM–5 PM Pacific window."
+            echo "Manual run: bypassing the scheduled time window."
+          elif [ "$hour" -eq 0 ] || { [ "$hour" -ge 4 ] && [ "$hour" -le 22 ] && [ $((hour % 2)) -eq 0 ]; }; then
+            echo "run_sync=true" >> "$GITHUB_OUTPUT"
+            echo "Scheduled run is within the every-two-hours Pacific schedule."
           else
             echo "run_sync=false" >> "$GITHUB_OUTPUT"
-            echo "Outside the Pacific window; skipping sync."
+            echo "Outside the scheduled Pacific hours; skipping sync."
           fi
 
       - name: Setup Node.js
