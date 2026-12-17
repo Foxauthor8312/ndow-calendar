@@ -10083,7 +10083,16 @@ ${
     ">
       ${(() => {
         const registered = rosterInfo?.count;
-        const capacity = rosterInfo?.capacity;
+
+        // The event feed includes the provider's seat-capacity summary
+        // even when the roster-count API has not populated capacity yet.
+        const eventCapacityMatch = String(event?.text || '').match(
+          /\b\d+\s+of\s+(\d+)\s+seats?\s+remaining\b/i
+        );
+
+        const capacity =
+          rosterInfo?.capacity ??
+          (eventCapacityMatch ? Number(eventCapacityMatch[1]) : null);
         if (registered === null || registered === undefined ||
             !Number.isFinite(Number(registered))) {
           return 'Registered Students: Unavailable';
