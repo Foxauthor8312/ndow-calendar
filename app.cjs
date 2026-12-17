@@ -255,9 +255,28 @@ try{
     'Starting enriched scrape...'
   );
 
-  // Preserve the complete event archive from the previous run. The scraper
-  // refreshes only the recent 15-day window and future events, then merges
-  // those updates into this archive so older calendar history is never lost.
+  // Load and validate the committed archive BEFORE scraping. If it is missing
+  // or damaged, stop rather than risk publishing a recent-only calendar feed.
+  const archivePath = 'all-events.txt';
+  if (!fs.existsSync(archivePath)) {
+    throw new Error('Historical archive all-events.txt is missing. Aborting to protect calendar history.');
+  }
+
+  let archivedEvents;
+  try {
+    archivedEvents = JSON.parse(fs.readFileSync(archivePath, 'utf8'));
+  } catch (archiveError) {
+    throw new Error('Historical archive all-events.txt is not valid JSON. Aborting to protect calendar history: ' + archiveError.message);
+  }
+
+  if (!Array.isArray(archivedEvents) || archivedEvents.length === 0) {
+    throw new Error('Historical archive all-events.txt is empty or invalid. Aborting to protect calendar history.');
+  }
+
+  console.log('Historical archive loaded:', archivedEvents.length, 'events.');
+
+  // Refresh only the recent 15-day window and future events. Older records
+  // remain in archivedEvents and are merged back after the scrape.
   let allEvents = [];
   let currentPage = 1;
 
@@ -934,23 +953,8 @@ try{
 
   }
 
-  // Merge refreshed events into the existing full archive by provider event ID.
+  // Merge refreshed events into the validated full archive by provider event ID.
   // New scrape data wins for matching IDs; untouched historical records remain.
-  let archivedEvents = [];
-  try {
-    if (fs.existsSync('all-events.txt')) {
-      const existingRaw = fs.readFileSync('all-events.txt', 'utf8');
-      const parsedExisting = JSON.parse(existingRaw);
-      if (Array.isArray(parsedExisting)) archivedEvents = parsedExisting;
-    }
-  } catch (archiveError) {
-    console.error(
-      'Could not read prior event archive. Refusing to overwrite it with a partial scrape:',
-      archiveError
-    );
-    throw archiveError;
-  }
-
   const mergedById = new Map();
   const refreshedIds = new Set();
   for (const archivedEvent of archivedEvents) {
