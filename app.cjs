@@ -370,7 +370,53 @@ cards.forEach(card => {
   events.length
 );
 
-for(const event of events){
+// Keep the scrape window to the most recent 15 days plus all future events.
+// NDOW is ordered by Start Date descending, so stop paging once an entire
+// page is older than the cutoff.
+const scrapeCutoff = new Date();
+scrapeCutoff.setDate(scrapeCutoff.getDate() - 15);
+scrapeCutoff.setHours(0, 0, 0, 0);
+
+for (const event of events) {
+  const cardDateMatch = String(event.text || '').match(
+    /([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})/
+  );
+  if (cardDateMatch) {
+    event.date = cardDateMatch[1];
+  }
+}
+
+const datedPageEvents = events.filter(event => {
+  if (!event.date) return false;
+  const parsed = new Date(event.date);
+  return !Number.isNaN(parsed.getTime());
+});
+
+if (
+  datedPageEvents.length === events.length &&
+  datedPageEvents.every(event => new Date(event.date) < scrapeCutoff)
+) {
+  console.log(
+    'Reached events older than the 15-day scrape window. Stopping pagination.',
+    scrapeCutoff.toISOString().slice(0, 10)
+  );
+  break;
+}
+
+const recentEvents = events.filter(event => {
+  if (!event.date) return true; // Keep undated cards rather than risk dropping them.
+  const parsed = new Date(event.date);
+  return Number.isNaN(parsed.getTime()) || parsed >= scrapeCutoff;
+});
+
+console.log(
+  'Events within scrape window:',
+  recentEvents.length,
+  'Cutoff:',
+  scrapeCutoff.toISOString().slice(0, 10)
+);
+
+for(const event of recentEvents){
 
   const text =
   event.title || '';
