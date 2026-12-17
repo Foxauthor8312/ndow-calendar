@@ -34,6 +34,9 @@ module.exports = async function syncEvents(
     console.log('Synchronizing events table...');
 
     let updated = 0;
+    let addressLookups = 0;
+    let addressLookupsSkipped = 0;
+    const addressLookupCache = new Map();
 
     for (const event of events) {
 
@@ -49,7 +52,7 @@ module.exports = async function syncEvents(
         } = await supabase
             .from('events')
             .select(
-                'address_id,registered_count,roster_student_count,roster_hash,roster_last_checked,roster_last_updated'
+                'address_id,location,registered_count,roster_student_count,roster_hash,roster_last_checked,roster_last_updated'
             )
             .eq('event_id', event.id)
             .maybeSingle();
@@ -60,34 +63,59 @@ module.exports = async function syncEvents(
 
         let addressId = existingEvent?.address_id ?? null;
 
-        if (event.location) {
+        const normalizeLocation = value =>
+            String(value || '')
+                .trim()
+                .replace(/\\s+/g, ' ')
+                .toLowerCase();
 
-            const { data: address } =
-                await supabase
-                    .from('addresses')
-                    .select('id')
-                    .ilike(
-                        'location_name',
-                        event.location.trim()
-                    )
-                    .maybeSingle();
+        const incomingLocation = normalizeLocation(event.location);
+        const storedLocation = normalizeLocation(existingEvent?.location);
 
-            if (address) {
+        // A verified address link does not need to be looked up again when
+        // the event's location has not changed.
+        const locationUnchanged =
+            Boolean(addressId) &&
+            incomingLocation &&
+            incomingLocation === storedLocation;
 
-                addressId =
-                    address.id;
+        if (locationUnchanged) {
+            addressLookupsSkipped++;
+        } else if (event.location) {
+            // Cache both successful and unsuccessful matches so repeated
+            // venue names are queried only once during this synchronization.
+            const cacheKey = incomingLocation;
+            let cachedAddressId;
 
+            if (addressLookupCache.has(cacheKey)) {
+                cachedAddressId = addressLookupCache.get(cacheKey);
+            } else {
+                addressLookups++;
+                const { data: address, error: addressError } =
+                    await supabase
+                        .from('addresses')
+                        .select('id')
+                        .ilike(
+                            'location_name',
+                            event.location.trim()
+                        )
+                        .maybeSingle();
+
+                if (addressError) throw addressError;
+
+                cachedAddressId = address?.id ?? null;
+                addressLookupCache.set(cacheKey, cachedAddressId);
             }
-            else {
 
+            if (cachedAddressId !== null) {
+                addressId = cachedAddressId;
+            } else {
                 console.warn(
                     existingEvent?.address_id
                         ? `Address lookup missed for "${event.location}"; preserving existing address_id ${existingEvent.address_id}.`
                         : `Address not found for "${event.location}"; event remains unlinked.`
                 );
-
             }
-
         }
 
         // Preserve existing operational fields; see lookup above.
@@ -187,6 +215,9 @@ module.exports = async function syncEvents(
 
     console.log(
         `Events synchronized: ${updated}`
+    );
+    console.log(
+        `Address lookups: ${addressLookups}; skipped because existing link/location were unchanged: ${addressLookupsSkipped}; unique locations cached: ${addressLookupCache.size}`
     );
 
 };
