@@ -10237,7 +10237,7 @@ ${
 	  color:#19304B;
 	  margin-bottom:8px;
 	">
-	  Instructors (${event.instructors.length})
+	  Assigned Instructors (${event.instructors.length})
 	</div>
 	
 	<div style="
@@ -10272,19 +10272,6 @@ ${
             margin-bottom:1px;
           ">
             ${instructor.role}
-          </div>
-        `
-        : ''
-    }
-
-    ${
-      instructor.email
-        ? `
-          <div style="
-            color:#2563eb;
-            font-size:12px;
-          ">
-            ${instructor.email}
           </div>
         `
         : ''
