@@ -599,8 +599,27 @@ if(details.about){
       }
     );
 
-  
-   
+    // The instructor page is a React view. Its assignment props can arrive
+    // after DOMContentLoaded, so wait for the actual roster payload before
+    // reading it. Otherwise the scrape can incorrectly fall back to the
+    // single public "Taught by" name.
+    try {
+      await page.waitForFunction(() => {
+        const node = document.querySelector(
+          '[data-react-class="instructors/SearchInstructorsForm"]'
+        );
+        const rawProps = node?.getAttribute('data-react-props');
+        return Boolean(rawProps && rawProps.trim().length > 2);
+      }, { timeout: 20000 });
+    } catch (waitError) {
+      console.warn(
+        'INSTRUCTOR ROSTER PAGE DID NOT EXPOSE ASSIGNMENT DATA:',
+        event.id,
+        event.title,
+        (await page.title()) || ''
+      );
+    }
+
   const instructorData =
   await page.evaluate(() => {
 
@@ -666,28 +685,44 @@ try{
 
   });
 
+const normalizedInstructorData =
+  Array.isArray(instructorData)
+    ? instructorData.filter(instructor =>
+        String(instructor.name || '').trim() &&
+        String(instructor.customerId || '').trim()
+      )
+    : [];
+
 const hasPrimaryInstructor =
-  Array.isArray(instructorData) &&
-  instructorData.some(instructor =>
+  normalizedInstructorData.some(instructor =>
     String(instructor.role || '')
       .trim()
-      .toUpperCase() === 'PRIMARY' &&
-    String(instructor.customerId || '').trim() !== ''
+      .toUpperCase() === 'PRIMARY'
   );
 
-if (hasPrimaryInstructor) {
-  // Accept the NDOW roster as authoritative only when it contains a
-  // primary instructor. Replacing the full list also removes assistants
-  // who are no longer assigned to this event.
-  event.instructors = instructorData;
-} else {
-  // Every valid NDOW event must have a primary. If the roster is empty,
-  // incomplete, or unreadable, keep the instructor captured from the event
-  // card rather than accidentally clearing the assignment.
-  console.warn(
-    'INSTRUCTOR ROSTER NOT RECONCILED — PRIMARY INSTRUCTOR NOT VERIFIED:',
+if (normalizedInstructorData.length > 0 && hasPrimaryInstructor) {
+  // Every valid NDOW event has a primary. Only accept the roster when that
+  // primary is present, then retain every assigned assistant as well.
+  // Replacing the full list also removes instructors no longer assigned.
+  event.instructors = normalizedInstructorData;
+  console.log(
+    'COMPLETE INSTRUCTOR ROSTER CAPTURED:',
     event.id,
-    event.title
+    event.title,
+    'Count:',
+    normalizedInstructorData.length
+  );
+} else {
+  // Never replace a known list with an empty or partial result. This is a
+  // scrape failure, not evidence that the public primary is the full roster.
+  console.warn(
+    'INSTRUCTOR ROSTER NOT RECONCILED — EXPECTED PRIMARY NOT VERIFIED:',
+    event.id,
+    event.title,
+    'Rows returned:',
+    Array.isArray(instructorData) ? instructorData.length : 'not an array',
+    'Valid rows:',
+    normalizedInstructorData.length
   );
 }
 
