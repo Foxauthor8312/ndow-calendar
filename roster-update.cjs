@@ -61,7 +61,7 @@ async function scrapeRegistrationSummary(page, eventId) {
     await page.waitForSelector('body');
 
     const bodyText = await page.evaluate(() => document.body.innerText || '');
-    const match = bodyText.match(/(\\d+)\\s+of\\s+(\\d+)\\s+seats?\\s+remaining/i);
+    const match = bodyText.match(/(\d+)\s+of\s+(\d+)\s+seats?\s+remaining/i);
 
     if (!match) {
         console.warn(`Registration summary not found for event ${eventId}; keeping existing count.`);
