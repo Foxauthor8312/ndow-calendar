@@ -9823,8 +9823,11 @@ function searchDashboardEvents() {
 
   const sourceEvents = Array.isArray(events) ? events : [];
   const matches = sourceEvents.filter(event => {
+    const eventNumber = String(
+      event.id ?? event.event_id ?? event.sourceId ?? ''
+    ).trim();
     const haystack = [
-      event.title, event.program, event.category, event.date,
+      eventNumber, event.title, event.program, event.category, event.date,
       event.time, event.location, event.text
     ].join(' ').toLowerCase();
     return haystack.includes(query);
@@ -9851,12 +9854,20 @@ function searchDashboardEvents() {
     button.type = 'button';
     button.style.cssText = 'display:block;width:100%;text-align:left;padding:9px 10px;background:#fff;border:0;border-top:1px solid #edf1f5;cursor:pointer;';
 
+    const eventNumber = String(
+      event.id ?? event.event_id ?? event.sourceId ?? ''
+    ).trim();
+
     const title = document.createElement('div');
     title.textContent = event.title || 'Untitled event';
     title.style.cssText = 'font-size:13px;font-weight:700;color:#19304B;';
 
     const detail = document.createElement('div');
-    detail.textContent = [event.date, event.location].filter(Boolean).join(' · ');
+    detail.textContent = [
+      eventNumber ? 'Event #' + eventNumber : '',
+      event.date,
+      event.location
+    ].filter(Boolean).join(' · ');
     detail.style.cssText = 'font-size:11px;color:#64748b;margin-top:3px;';
 
     button.append(title, detail);
