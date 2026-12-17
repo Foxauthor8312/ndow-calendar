@@ -234,9 +234,6 @@ module.exports = async function saveRoster(
                 roster_hash:
                     rosterHash,
 
-                registered_count:
-                    rows.length,
-
                 roster_student_count:
                     rows.length,
 
