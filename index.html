@@ -10867,10 +10867,29 @@ async function requestInstructor(eventUrl){
     return;
   }
 
-  const username =
-    localStorage.getItem(
-      'user'
-    ) || 'Unknown';
+  // The login flow stores the complete user record in localStorage.
+  // Extract a display name instead of sending the serialized JSON object.
+  const storedUser =
+    localStorage.getItem('user');
+
+  let username = 'Unknown';
+
+  if (storedUser) {
+    try {
+      const parsedUser = JSON.parse(storedUser);
+
+      username =
+        typeof parsedUser === 'string'
+          ? parsedUser
+          : parsedUser?.username ||
+            parsedUser?.name ||
+            parsedUser?.full_name ||
+            'Unknown';
+    } catch {
+      // Support older sessions that stored a plain-text username.
+      username = storedUser;
+    }
+  }
 
   const email =
     localStorage.getItem(
