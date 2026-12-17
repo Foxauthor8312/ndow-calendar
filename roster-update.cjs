@@ -49,6 +49,38 @@ const EVENTS_FILE =
 
 const ROSTER_LOOKBACK_DAYS = 7;
 
+// Read the public-facing event registration summary. NDOW displays
+// "X of Y seats remaining"; registered = capacity - remaining.
+async function scrapeRegistrationSummary(page, eventId) {
+    const url = `https://nevada.events.licensing.app/dashboard/em/assigned_events/${eventId}`;
+
+    await page.goto(url, {
+        waitUntil: 'domcontentloaded',
+        timeout: 60000
+    });
+    await page.waitForSelector('body');
+
+    const bodyText = await page.evaluate(() => document.body.innerText || '');
+    const match = bodyText.match(/(\\d+)\\s+of\\s+(\\d+)\\s+seats?\\s+remaining/i);
+
+    if (!match) {
+        console.warn(`Registration summary not found for event ${eventId}; keeping existing count.`);
+        return null;
+    }
+
+    const remaining = Number(match[1]);
+    const capacity = Number(match[2]);
+    if (!Number.isFinite(remaining) || !Number.isFinite(capacity) || remaining > capacity) {
+        return null;
+    }
+
+    return {
+        registered: capacity - remaining,
+        capacity,
+        remaining
+    };
+}
+
 (async function () {
 
     //----------------------------------------------------------------------
@@ -173,6 +205,28 @@ const ROSTER_LOOKBACK_DAYS = 7;
             console.log(
                 '--------------------------------------------------'
             );
+
+            const registrationSummary =
+                await scrapeRegistrationSummary(
+                    page,
+                    event.event_id
+                );
+
+            if (registrationSummary) {
+                const { error: summaryError } = await supabase
+                    .from('events')
+                    .update({
+                        registered_count: registrationSummary.registered,
+                        capacity: registrationSummary.capacity
+                    })
+                    .eq('event_id', event.event_id);
+
+                if (summaryError) throw summaryError;
+
+                console.log(
+                    `Registration: ${registrationSummary.registered} registered / ${registrationSummary.capacity} seats (${registrationSummary.remaining} remaining)`
+                );
+            }
 
             const students =
                 await scrapeRoster(
