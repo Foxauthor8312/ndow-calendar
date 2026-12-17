@@ -9807,6 +9807,61 @@ async function loadEventRosterCounts() {
 }
 
 
+// Dashboard event search. Selecting a result opens the standard event modal.
+function searchDashboardEvents() {
+  const input = document.getElementById('dashboardEventSearch');
+  const results = document.getElementById('dashboardEventSearchResults');
+  if (!input || !results) return;
+
+  const query = String(input.value || '').trim().toLowerCase();
+  if (!query) {
+    results.style.display = 'none';
+    results.innerHTML = '';
+    return;
+  }
+
+  const sourceEvents = Array.isArray(events) ? events : [];
+  const matches = sourceEvents
+    .filter(event => {
+      const haystack = [
+        event.title, event.program, event.category, event.date,
+        event.time, event.location, event.text
+      ].join(' ').toLowerCase();
+      return haystack.includes(query);
+    })
+    .slice(0, 30);
+
+  results.style.display = 'block';
+  if (!matches.length) {
+    results.innerHTML = '<div style="padding:10px;color:#64748b;font-size:13px;">No matching events found.</div>';
+    return;
+  }
+
+  results.innerHTML = matches.map((event, index) => {
+    const title = String(event.title || 'Untitled event')
+      .replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const detail = [event.date, event.location].filter(Boolean).join(' · ')
+      .replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    return `
+      <button type="button" onclick="openDashboardSearchEvent(${index})"
+        style="display:block;width:100%;text-align:left;padding:9px 10px;background:#fff;border:0;border-top:1px solid #edf1f5;cursor:pointer;">
+        <div style="font-size:13px;font-weight:700;color:#19304B;">${title}</div>
+        <div style="font-size:11px;color:#64748b;margin-top:3px;">${detail}</div>
+      </button>
+    `;
+  }).join('');
+
+  window.dashboardEventSearchMatches = matches;
+}
+
+function openDashboardSearchEvent(index) {
+  const event = window.dashboardEventSearchMatches?.[index];
+  if (!event) return;
+  const results = document.getElementById('dashboardEventSearchResults');
+  if (results) results.style.display = 'none';
+  openEventModal(event);
+}
+
 // ========================================
 // START EVENT MODAL SYSTEM
 // ========================================
@@ -15671,6 +15726,35 @@ container.innerHTML = `
 ${comparisonHtml}
 
 </div>
+<!-- Dashboard Event Search -->
+<div style="
+  margin:0 0 18px 0;
+  padding:12px;
+  background:#ffffff;
+  border:1px solid #DBE3EC;
+  border-radius:8px;
+">
+  <div style="font-size:14px;font-weight:700;color:#19304B;margin-bottom:7px;">
+    Event Search
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <input
+      id="dashboardEventSearch"
+      type="search"
+      placeholder="Search event, program, date, or location..."
+      autocomplete="off"
+      oninput="searchDashboardEvents()"
+      style="flex:1;min-width:220px;padding:9px 11px;border:1px solid #DBE3EC;border-radius:6px;font:inherit;font-size:13px;"
+    >
+    <button
+      type="button"
+      onclick="searchDashboardEvents()"
+      style="padding:9px 14px;background:#19304B;color:#fff;border:0;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;"
+    >Search Events</button>
+  </div>
+  <div id="dashboardEventSearchResults" style="display:none;margin-top:8px;max-height:240px;overflow-y:auto;"></div>
+</div>
+
 <!-- Program Activity -->
 
 <div id="dashboardProgramSummary"
