@@ -66,7 +66,7 @@ module.exports = async function syncEvents(
         const normalizeLocation = value =>
             String(value || '')
                 .trim()
-                .replace(/\\s+/g, ' ')
+                .replace(/\s+/g, ' ')
                 .toLowerCase();
 
         const incomingLocation = normalizeLocation(event.location);
