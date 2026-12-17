@@ -9785,6 +9785,7 @@ async function loadEventRosterCounts() {
           String(row.event_id),
           {
             count: row.registered_count,
+            capacity: row.capacity,
             lastChecked: row.roster_last_checked
           }
         ])
@@ -10080,13 +10081,16 @@ ${
       font-weight:700;
       color:#19304B;
     ">
-      Registered Students: ${(() => {
-        const rosterCount = rosterInfo?.count;
-        return rosterCount !== null &&
-               rosterCount !== undefined &&
-               Number.isFinite(Number(rosterCount))
-          ? Number(rosterCount)
-          : 'Unavailable';
+      ${(() => {
+        const registered = rosterInfo?.count;
+        const capacity = rosterInfo?.capacity;
+        if (registered === null || registered === undefined ||
+            !Number.isFinite(Number(registered))) {
+          return 'Registered Students: Unavailable';
+        }
+        return Number.isFinite(Number(capacity)) && Number(capacity) > 0
+          ? `Registered Students: ${Number(registered)} of ${Number(capacity)} seats`
+          : `Registered Students: ${Number(registered)}`;
       })()}
     </div>
     <div style="
