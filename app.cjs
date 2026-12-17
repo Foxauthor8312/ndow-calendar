@@ -952,13 +952,17 @@ try{
   }
 
   const mergedById = new Map();
+  const refreshedIds = new Set();
   for (const archivedEvent of archivedEvents) {
     const key = String(archivedEvent?.id || archivedEvent?.url || '').trim();
     if (key) mergedById.set(key, archivedEvent);
   }
   for (const refreshedEvent of allEvents) {
     const key = String(refreshedEvent?.id || refreshedEvent?.url || '').trim();
-    if (key) mergedById.set(key, refreshedEvent);
+    if (key) {
+      mergedById.set(key, refreshedEvent);
+      refreshedIds.add(key);
+    }
   }
 
   allEvents = Array.from(mergedById.values());
@@ -966,7 +970,7 @@ try{
   console.log(
     'ARCHIVE MERGE COMPLETE:',
     'Previously stored:', archivedEvents.length,
-    'Refreshed:', Array.from(mergedById.keys()).length - archivedEvents.length,
+    'Refreshed:', refreshedIds.size,
     'Total retained:', allEvents.length
   );
 
