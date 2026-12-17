@@ -9807,7 +9807,7 @@ async function loadEventRosterCounts() {
 }
 
 
-// Dashboard event search. Selecting a result opens the standard event modal.
+// Dashboard event search. Selecting a result opens the same modal path as calendar clicks.
 function searchDashboardEvents() {
   const input = document.getElementById('dashboardEventSearch');
   const results = document.getElementById('dashboardEventSearchResults');
@@ -9816,50 +9816,73 @@ function searchDashboardEvents() {
   const query = String(input.value || '').trim().toLowerCase();
   if (!query) {
     results.style.display = 'none';
-    results.innerHTML = '';
+    results.replaceChildren();
+    window.dashboardEventSearchMatches = [];
     return;
   }
 
   const sourceEvents = Array.isArray(events) ? events : [];
-  const matches = sourceEvents
-    .filter(event => {
-      const haystack = [
-        event.title, event.program, event.category, event.date,
-        event.time, event.location, event.text
-      ].join(' ').toLowerCase();
-      return haystack.includes(query);
-    })
-    .slice(0, 30);
+  const matches = sourceEvents.filter(event => {
+    const haystack = [
+      event.title, event.program, event.category, event.date,
+      event.time, event.location, event.text
+    ].join(' ').toLowerCase();
+    return haystack.includes(query);
+  }).slice(0, 30);
 
+  window.dashboardEventSearchMatches = matches;
+  results.replaceChildren();
   results.style.display = 'block';
+
   if (!matches.length) {
-    results.innerHTML = '<div style="padding:10px;color:#64748b;font-size:13px;">No matching events found.</div>';
+    const empty = document.createElement('div');
+    empty.textContent = 'No matching events found.';
+    Object.assign(empty.style, {
+      padding: '10px',
+      color: '#64748b',
+      fontSize: '13px'
+    });
+    results.appendChild(empty);
     return;
   }
 
-  results.innerHTML = matches.map((event, index) => {
-    const title = String(event.title || 'Untitled event')
-      .replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    const detail = [event.date, event.location].filter(Boolean).join(' · ')
-      .replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    return `
-      <button type="button" onclick="openDashboardSearchEvent(${index})"
-        style="display:block;width:100%;text-align:left;padding:9px 10px;background:#fff;border:0;border-top:1px solid #edf1f5;cursor:pointer;">
-        <div style="font-size:13px;font-weight:700;color:#19304B;">${title}</div>
-        <div style="font-size:11px;color:#64748b;margin-top:3px;">${detail}</div>
-      </button>
-    `;
-  }).join('');
+  matches.forEach((event, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.style.cssText = 'display:block;width:100%;text-align:left;padding:9px 10px;background:#fff;border:0;border-top:1px solid #edf1f5;cursor:pointer;';
 
-  window.dashboardEventSearchMatches = matches;
+    const title = document.createElement('div');
+    title.textContent = event.title || 'Untitled event';
+    title.style.cssText = 'font-size:13px;font-weight:700;color:#19304B;';
+
+    const detail = document.createElement('div');
+    detail.textContent = [event.date, event.location].filter(Boolean).join(' · ');
+    detail.style.cssText = 'font-size:11px;color:#64748b;margin-top:3px;';
+
+    button.append(title, detail);
+    button.addEventListener('click', () => openDashboardSearchEvent(index));
+    results.appendChild(button);
+  });
 }
 
 function openDashboardSearchEvent(index) {
   const event = window.dashboardEventSearchMatches?.[index];
-  if (!event) return;
+  if (!event) {
+    console.error('Dashboard search selection was not found:', index);
+    return;
+  }
+
   const results = document.getElementById('dashboardEventSearchResults');
   if (results) results.style.display = 'none';
-  openEventModal(event);
+
+  // Calendar tiles open the modal by event URL. Use that exact same path here.
+  if (!event.url) {
+    console.error('Selected event has no URL:', event);
+    alert('This event is missing its official event link and cannot be opened.');
+    return;
+  }
+
+  openEventModal(event.url);
 }
 
 // ========================================
