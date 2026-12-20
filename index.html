@@ -17535,7 +17535,12 @@ async function runInstructorAssignmentUpdate() {
             window.setTimeout(closeStatus, 5000);
           } else {
             showStatus('NDOW could not complete the instructor refresh.', 'This can happen when NDOW does not allow the current account to view an event’s instructor list. Use this update only when your name is missing from the calendar but is already listed on that event in NDOW. Existing calendar assignments were preserved where NDOW data could not be retrieved.', '#b91c1c', false);
-            window.setTimeout(closeStatus, 9000);
+            // Keep failures visible so the user can read the reason.
+            if (button) {
+              button.disabled = false;
+              button.style.opacity = '';
+              button.style.cursor = 'pointer';
+            }
           }
           return;
         }
