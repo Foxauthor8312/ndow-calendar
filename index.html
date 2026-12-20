@@ -3147,7 +3147,7 @@ async function submitForgotPin(){
       font-size:14px;
       line-height:1.5;
     ">
-      This manual NDOW sync is temporarily restricted while its results are being reviewed. Enter the sync passcode first; NDOW login will not start without a valid passcode.
+      Enter the sync passcode to continue. If your profile has YES consent and encrypted NDOW credentials saved, the server will use them automatically. Otherwise, enter your NDOW email and password below for this sync.
     </p>
 
     <label style="
@@ -6078,10 +6078,10 @@ async function startNdowAssignmentSync(){
     return;
   }
 
-  if(!email || !password){
+  if((!email && password) || (email && !password)){
     if(status){
       status.style.display = 'block';
-      status.textContent = 'Please enter your NDOW email and password.';
+      status.textContent = 'For manual login, enter both your NDOW email and password. Leave both blank to use saved credentials when available.';
     }
     return;
   }
@@ -15653,9 +15653,28 @@ location.reload();
 
 }
 
+async function changeReportingYear(year){
+  const currentYear = new Date().getFullYear();
+  const reportingYear = Math.min(currentYear + 5, Math.max(2026, Number(year) || currentYear));
+  if(typeof setUserPreferences === 'function'){
+    const preferences = getUserPreferences();
+    preferences.reporting_year = reportingYear;
+    setUserPreferences(preferences);
+    await persistUserPreferences();
+  }
+  await loadDashboard(reportingYear);
+}
+
 async function loadDashboard(selectedYear){
 
-  const dashboardYear = Number(selectedYear || new Date().getFullYear());
+  if(typeof loadUserPreferences === 'function'){
+    await loadUserPreferences();
+  }
+
+  const currentYear = new Date().getFullYear();
+  const savedReportingYear = Number(getUserPreferences?.().reporting_year || currentYear);
+  const requestedYear = Number(selectedYear || savedReportingYear);
+  const dashboardYear = Math.min(currentYear + 5, Math.max(2026, requestedYear));
 
   const container =
     document.getElementById(
@@ -15703,10 +15722,12 @@ const systemSectionStyle =
 if(greeting){
 
   const displayName = user.full_name || user.username || user.email || 'User';
+  const currentYear = new Date().getFullYear();
   const yearOptions = Array.from(
-    { length: Math.max(1, new Date().getFullYear() + 5 - 2015 + 1) },
-    (_, index) => new Date().getFullYear() + 5 - index
-  ).map(year => `<option value="${year}" ${year === dashboardYear ? 'selected' : ''}>${year}</option>`).join('');
+    { length: Math.max(1, currentYear + 5 - 2026 + 1) },
+    (_, index) => currentYear + 5 - index
+  ).filter(year => year >= 2026)
+   .map(year => `<option value="${year}" ${year === dashboardYear ? 'selected' : ''}>${year}</option>`).join('');
 
   greeting.innerHTML = `
     <div style="font-size:14px;line-height:18px;font-weight:600;color:#19304B;">
@@ -15714,7 +15735,7 @@ if(greeting){
     </div>
     <label style="display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:10px;line-height:14px;font-weight:600;color:#64748b;">
       DATA YEAR
-      <select id="dashboardYearSelect" onchange="loadDashboard(Number(this.value))" style="height:25px;min-width:76px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;color:#19304B;font:600 11px 'IBM Plex Sans',sans-serif;cursor:pointer;">
+      <select id="dashboardYearSelect" onchange="changeReportingYear(Number(this.value))" style="height:25px;min-width:76px;padding:2px 7px;border:1px solid #cbd5e1;border-radius:5px;background:#fff;color:#19304B;font:600 11px 'IBM Plex Sans',sans-serif;cursor:pointer;">
         ${yearOptions}
       </select>
     </label>
