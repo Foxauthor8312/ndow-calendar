@@ -208,6 +208,43 @@ button:hover{
   opacity:.9;
 }
 	
+.ndow-consent-switch{
+  appearance:none;
+  -webkit-appearance:none;
+  width:42px;
+  height:24px;
+  flex:0 0 42px;
+  margin:0;
+  border:0;
+  border-radius:999px;
+  background:#94A3B8;
+  position:relative;
+  cursor:pointer;
+  transition:background .18s ease;
+}
+.ndow-consent-switch::after{
+  content:'';
+  position:absolute;
+  width:18px;
+  height:18px;
+  top:3px;
+  left:3px;
+  border-radius:50%;
+  background:#FFFFFF;
+  box-shadow:0 1px 3px rgba(15,23,42,.25);
+  transition:transform .18s ease;
+}
+.ndow-consent-switch:checked{
+  background:#19304B;
+}
+.ndow-consent-switch:checked::after{
+  transform:translateX(18px);
+}
+.ndow-consent-switch:focus-visible{
+  outline:3px solid rgba(88,159,214,.55);
+  outline-offset:2px;
+}
+
 .ndow-instructor-spinner{
   display:inline-block;
   width:14px;
@@ -22483,7 +22520,9 @@ geographic analysis.
           <input
             type="checkbox"
             id="profileNdowAutomationConsent"
-            style="width:18px;height:18px;accent-color:#19304B;"
+            class="ndow-consent-switch"
+            aria-label="Authorize secure NDOW account use for approved automated portal functions"
+            style="width:42px;height:24px;"
           >
           <span>YES, authorize secure NDOW account use for approved automated portal functions</span>
         </label>
