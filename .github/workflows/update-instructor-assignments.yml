@@ -38,4 +38,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add events.json
           git commit -m "Update complete NDOW instructor assignments"
+          # Another calendar workflow may update events.json while this job is
+          # scraping. Rebase the generated feed onto the latest main branch and
+          # keep this run's refreshed instructor assignments if that file conflicts.
+          git pull --rebase -X theirs origin main
           git push
