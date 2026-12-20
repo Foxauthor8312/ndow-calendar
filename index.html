@@ -15902,7 +15902,7 @@ ${comparisonHtml}
 
   <button class="admin-button dashboard-tool-button"
     onclick="runInstructorAssignmentUpdate();"
-    title="Update instructor assignments when your name is missing from the calendar but you are already listed on that event in NDOW. This does not request or add you to an event.">
+    title="Refresh instructor assignments from NDOW, then update student rosters for events assigned to your NDOW account. Use this for an immediate combined refresh; the automatic combined refresh runs with the first 1:15 AM event scrape.">
     <span class="dashboard-button-icon">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 7v5h-5"/>
@@ -15910,7 +15910,7 @@ ${comparisonHtml}
         <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/>
       </svg>
     </span>
-    <span>Update Instructors</span>
+    <span>Update Instructors &amp; Rosters</span>
   </button>
 
 
@@ -17456,7 +17456,7 @@ async function runInstructorAssignmentUpdate() {
     button.disabled = false;
     button.style.opacity = '';
     button.style.cursor = 'pointer';
-    button.innerHTML = '<span class="dashboard-button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg></span><span>Update Instructors</span>';
+    button.innerHTML = '<span class="dashboard-button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg></span><span>Update Instructors &amp; Rosters</span>';
   };
   const showStatus = (heading, detail, color = '#19304B', spinning = true) => {
     if (!panel) return;
@@ -17486,7 +17486,7 @@ async function runInstructorAssignmentUpdate() {
     button.style.cursor = 'wait';
     button.innerHTML = '<span class="ndow-instructor-spinner" aria-hidden="true"></span> Updating...';
   }
-  showStatus('Starting instructor assignment update...', 'Connecting to NDOW. This may take several minutes.');
+  showStatus('Starting instructor and roster update...', 'Connecting to NDOW. This may take several minutes.');
 
   try {
     const instructorToken =
@@ -17511,7 +17511,7 @@ async function runInstructorAssignmentUpdate() {
       throw new Error(result.error || 'Unable to start instructor assignment update.');
     }
 
-    showStatus('Instructor update is running...', 'Checking NDOW event assignments. This window will update when the work is complete.');
+    showStatus('Instructor and roster update is running...', 'Checking NDOW event assignments. This window will update when the work is complete.');
 
     const checkStatus = async () => {
       try {
@@ -17526,10 +17526,10 @@ async function runInstructorAssignmentUpdate() {
 
         if (statusResult.status === 'completed') {
           if (statusResult.conclusion === 'success') {
-            showStatus('Instructor assignments updated successfully.', 'The NDOW instructor refresh is complete. Returning to your dashboard...', '#166534', false);
+            showStatus('Instructor assignments and student rosters updated successfully.', 'The instructor assignment refresh and student roster update are complete. Returning to your dashboard...', '#166534', false);
             window.setTimeout(closeStatus, 5000);
           } else {
-            showStatus('NDOW could not complete the instructor refresh.', 'This can happen when NDOW does not allow the current account to view an event’s instructor list. Use this update only when your name is missing from the calendar but is already listed on that event in NDOW. Existing calendar assignments were preserved where NDOW data could not be retrieved.', '#b91c1c', false);
+            showStatus('NDOW could not complete the combined update.', 'This can happen when NDOW does not allow the current account to view an event’s instructor list. Use this update only when your name is missing from the calendar but is already listed on that event in NDOW. Existing calendar assignments were preserved where NDOW data could not be retrieved.', '#b91c1c', false);
             // Keep failures visible so the user can read the reason.
             if (button) {
               button.disabled = false;
@@ -17543,7 +17543,7 @@ async function runInstructorAssignmentUpdate() {
         const p = statusResult.progress;
         if (p) {
           const pct = Math.max(0, Math.min(100, Number(p.percent || 0)));
-          showStatus('Instructor update: ' + pct + '%',
+          showStatus('Instructor assignment refresh: ' + pct + '%',
             '<div style="height:9px;background:#DBE3EC;border-radius:8px;overflow:hidden;margin:7px 0;"><div style="height:100%;width:' + pct + '%;background:#589FD6;transition:width .25s;border-radius:8px;"></div></div>' +
             '<div>' + Number(p.processed || 0) + ' of ' + Number(p.total || 0) + ' events checked</div>' +
             '<div style="font-size:11px;color:#64748b;margin-top:3px;">Updated: ' + Number(p.updated || 0) + ' &nbsp; Skipped: ' + Number(p.skipped || 0) + '</div>');
@@ -17561,9 +17561,9 @@ async function runInstructorAssignmentUpdate() {
     window.setTimeout(checkStatus, 5000);
   } catch (error) {
     console.error('Instructor assignment update start failed:', error);
-    showStatus('Could not start instructor update.', error.message, '#b91c1c', false);
+    showStatus('Could not start combined instructor and roster update.', error.message, '#b91c1c', false);
     window.setTimeout(closeStatus, 9000);
-    alert('Instructor assignment update could not be started: ' + error.message);
+    alert('Combined instructor and roster update could not be started: ' + error.message);
   }
 }
 
