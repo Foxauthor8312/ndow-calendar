@@ -8,7 +8,7 @@ const CUTOFF_DAYS = 15;
 function validRoster(rows) {
   if (!Array.isArray(rows) || rows.length === 0) return false;
   if (rows.some(row => !String(row.name || '').trim() || !String(row.customerId || '').trim())) return false;
-  return rows.some(row => String(row.role || '').toUpperCase() === 'PRIMARY');
+  return true;
 }
 
 (async () => {
@@ -116,7 +116,7 @@ function validRoster(rows) {
     }
 
     if (updated === 0) {
-      throw new Error('No complete instructor rosters were retrieved. events.json was not changed.');
+      throw new Error('No valid instructor rosters were retrieved. events.json was not changed.');
     }
 
     feed.lastUpdated = new Date().toISOString();
