@@ -24,8 +24,8 @@ jobs:
 
       - name: Refresh Complete Instructor Assignments
         env:
-          NDOW_EMAIL: \${{ secrets.NDOW_EMAIL }}
-          NDOW_PASSWORD: \${{ secrets.NDOW_PASSWORD }}
+          NDOW_EMAIL: ${{ secrets.NDOW_EMAIL }}
+          NDOW_PASSWORD: ${{ secrets.NDOW_PASSWORD }}
         run: node instructor-roster-update.cjs
 
       - name: Commit Updated Instructor Assignments
