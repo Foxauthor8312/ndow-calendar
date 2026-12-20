@@ -562,11 +562,44 @@ function extractDtValue(label){
     : '';
 
 }
+
+// NDOW can show the cancellation badge in the event header without
+// exposing it through the Event Status <dt>/<dd> pair. Check explicit
+// status badges and standalone visible text before accepting the
+// registration/results status, so CANCELED always takes precedence.
+function extractEventStatus(){
+
+  const isCanceled = value =>
+    /^(?:event\s+)?cancell?ed(?:\s+event)?$/i.test(
+      String(value || '').replace(/\s+/g, ' ').trim()
+    );
+
+  const statusNodes = [
+    ...document.querySelectorAll(
+      '[class*="badge"], [class*="status"], [role="status"]'
+    )
+  ];
+
+  if(statusNodes.some(node => isCanceled(node.innerText || node.textContent))){
+    return 'Canceled';
+  }
+
+  const standaloneLines = String(document.body?.innerText || '')
+    .split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(Boolean);
+
+  if(standaloneLines.some(isCanceled)){
+    return 'Canceled';
+  }
+
+  return extractDtValue('Event Status');
+}
     
  return {
 
   status:
-    extractDtValue('Event Status'),
+    extractEventStatus(),
 
   program:
     extractDtValue('Program'),
