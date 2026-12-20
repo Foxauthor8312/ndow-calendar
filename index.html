@@ -17603,7 +17603,29 @@ async function runInstructorAssignmentUpdate() {
             '<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Instructor assignment update progress" style="height:12px;background:#DBE3EC;border-radius:8px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:#589FD6;transition:width .4s ease;border-radius:8px;"></div></div>' +
             '<div style="font-size:11px;color:#64748b;margin-top:6px;">Updated: ' + Number(p.updated || 0) + ' &nbsp; Skipped: ' + Number(p.skipped || 0) + '</div>');
         } else {
-          showStatus('Instructor update is running...', statusResult.currentStep || 'Preparing event checks...');
+          const steps = Array.isArray(statusResult.steps) ? statusResult.steps : [];
+          const rosterStep = steps.find(step => /Refresh student rosters/i.test(step.name || ''));
+          const rosterRunning = rosterStep && rosterStep.status === 'in_progress';
+          const rosterDone = rosterStep && rosterStep.status === 'completed' && rosterStep.conclusion === 'success';
+          const stepLines = steps
+            .filter(step => /Refresh Complete Instructor Assignments|Commit Updated Instructor Assignments|Refresh student rosters/i.test(step.name || ''))
+            .map(step => {
+              const done = step.status === 'completed' && step.conclusion === 'success';
+              const failed = step.status === 'completed' && step.conclusion !== 'success';
+              const symbol = done ? '✓' : (failed ? '✕' : (step.status === 'in_progress' ? '●' : '○'));
+              const color = done ? '#166534' : (failed ? '#b91c1c' : '#64748b');
+              return '<div style="color:' + color + ';margin-top:4px;">' + symbol + ' ' + step.name + (step.status === 'in_progress' ? ' — working' : '') + '</div>';
+            }).join('');
+          if (rosterRunning) {
+            showStatus('Instructor assignments refreshed. Student roster update is running...',
+              '<div style="margin-top:7px;">NDOW is now retrieving registration counts and student lists for authorized events. Please leave this panel open.</div>' + stepLines);
+          } else if (rosterDone) {
+            showStatus('Student roster update finished. Finalizing combined update...',
+              '<div>Instructor assignments and student rosters have both completed.</div>' + stepLines);
+          } else {
+            showStatus(statusResult.currentStep || 'Combined update is running...',
+              '<div>We will show the roster stage here as soon as it starts.</div>' + stepLines);
+          }
         }
         window.setTimeout(checkStatus, 5000);
       } catch (statusError) {
