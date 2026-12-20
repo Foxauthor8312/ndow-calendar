@@ -96,7 +96,21 @@ function validRoster(rows) {
         String(event.url).replace(/\/$/, '') + '/event_instructors';
 
       try {
-        await page.goto(instructorUrl, { waitUntil: 'domcontentloaded' });
+        const response = await page.goto(instructorUrl, { waitUntil: 'domcontentloaded' });
+
+        // NDOW only exposes an event's instructor roster to accounts assigned
+        // to that event. Treat explicit access-denied responses as a normal skip.
+        const accessDenied = await page.evaluate(() => {
+          const text = (document.body?.innerText || '').toLowerCase();
+          return /access denied|not authorized|unauthorized|forbidden|you do not have permission|not permitted to view/.test(text);
+        }).catch(() => false);
+
+        if ([401, 403].includes(response?.status()) || accessDenied) {
+          skipped++;
+          console.log('SKIPPED INSTRUCTOR ROSTER: current NDOW account is not authorized for event', event.id);
+          continue;
+        }
+
         await page.waitForFunction(() => {
           const node = document.querySelector(
             '[data-react-class="instructors/SearchInstructorsForm"]'
