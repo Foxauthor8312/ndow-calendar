@@ -22225,312 +22225,65 @@ geographic analysis.
       Please review and complete your profile before continuing.
     </div>
 
-    <div style="margin-top:18px;">
-
-      <label for="profileUsername">Username</label><input id="profileUsername" readonly></div>
-<div class="profile-field"><label for="profileFullName">Full Name (from NDOW)</label><input id="profileFullName" type="text" readonly aria-readonly="true"></div>
-<input id="profileCustomerId" type="hidden" value="">
-<div class="profile-field"><label for="profileEmail">Email Address</label><input id="profileEmail" type="email"></div>
-<div class="profile-field"><label for="profilePhone">Mobile Phone</label><input id="profilePhone" type="tel"></div>
-<div class="profile-field"><label for="profileRegion">Region</label><select id="profileRegion"><option value="Southern">Southern</option><option value="Eastern">Eastern</option><option value="Western">Western</option></select></div>
-
-<div class="profile-address-section">
-   <h3
-  style="
-    margin-top:20px;
-    margin-bottom:10px;
-  "
->
-  Home Address
-</h3>
-
-<label>
-  Street Address
-</label>
-
-<input
-  id="profileAddress"
-  type="text"
-  placeholder="Street address"
-  style="
-    width:100%;
-    padding:10px;
-    margin-top:6px;
-    border:1px solid #d1d5db;
-    border-radius:8px;
-    box-sizing:border-box;
-  "
->
-
-
-<div
-  style="
-    display:flex;
-    gap:10px;
-    margin-top:12px;
-  "
->
-
-  <div style="flex:1;">
-
-    <label>
-      City
-    </label>
-
-    <input
-      id="profileCity"
-      type="text"
-      placeholder="City"
-      style="
-        width:100%;
-        padding:10px;
-        margin-top:6px;
-        border:1px solid #d1d5db;
-        border-radius:8px;
-        box-sizing:border-box;
-      "
-    >
-
-  </div>
-
-
-  <div style="width:80px;">
-
-    <label>
-      State
-    </label>
-
-    <input
-      id="profileState"
-      type="text"
-      maxlength="2"
-      placeholder="NV"
-      style="
-        width:100%;
-        padding:10px;
-        margin-top:6px;
-        border:1px solid #d1d5db;
-        border-radius:8px;
-        box-sizing:border-box;
-        text-transform:uppercase;
-      "
-    >
-
-  </div>
-
-
-  <div style="width:110px;">
-
-    <label>
-      ZIP
-    </label>
-
-        <input
-      id="profileZip"
-      type="text"
-      maxlength="10"
-      placeholder="ZIP"
-      onchange="geocodeProfileAddress()"
-      onblur="geocodeProfileAddress()"
-      style="
-        width:100%;
-        padding:10px;
-        margin-top:6px;
-        border:1px solid #d1d5db;
-        border-radius:8px;
-        box-sizing:border-box;
-      "
-    >
-
-  </div>
-
-</div>
-
-<div style="margin-top:10px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-  <button
-    type="button"
-    onclick="geocodeProfileAddress()"
-    style="padding:8px 14px; background:#589FD6; color:#FFFFFF; border:0; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer;"
-  >Locate Address</button>
-  <span style="font-size:12px; color:#64748b;">If lookup fails, you can enter verified latitude and longitude manually.</span>
-</div>
-
-<div
-  style="
-    display:flex;
-    gap:10px;
-    margin-top:12px;
-  "
->
-
-  <div style="flex:1;">
-
-    <label>
-      Latitude
-    </label>
-
-    <input
-      id="profileLatitude"
-      type="text"
-      inputmode="decimal"
-      placeholder="e.g. 36.112276"
-      style="
-        width:100%;
-        padding:10px;
-        margin-top:6px;
-        border:1px solid #d1d5db;
-        border-radius:8px;
-        box-sizing:border-box;
-        background:#f3f4f6;
-      "
-    >
-
-  </div>
-
-
-  <div style="flex:1;">
-
-    <label>
-      Longitude
-    </label>
-
-    <input
-      id="profileLongitude"
-      type="text"
-      inputmode="decimal"
-      placeholder="e.g. -115.274361"
-      style="
-        width:100%;
-        padding:10px;
-        margin-top:6px;
-        border:1px solid #d1d5db;
-        border-radius:8px;
-        box-sizing:border-box;
-        background:#f3f4f6;
-      "
-    >
-
-  </div>
-
-</div>
-</div>
-
-<div class="profile-right-column">
-      <h3
-        style="
-          margin-top:20px;
-          margin-bottom:10px;
-        "
-      >
-        Notification Preferences
-      </h3>
-
-      <div
-        style="
-          margin-top:12px;
-          display:flex;
-          flex-direction:column;
-          gap:10px;
-        "
-      >
-
-        <label>
-          <input
-            type="checkbox"
-            id="profileNotifyEmail"
-          >
-
-          Email Notifications
-        </label>
-
-        <label>
-          <input
-            type="checkbox"
-            id="profileNotifySms"
-          >
-
-          SMS Notifications
-        </label>
-
+    <div class="profile-layout">
+      <div class="profile-left-column">
+        <div class="profile-field"><label for="profileUsername">Username</label><input id="profileUsername" readonly></div>
+        <div class="profile-field"><label for="profileFullName">Full Name (from NDOW)</label><input id="profileFullName" type="text" readonly aria-readonly="true"></div>
+        <input id="profileCustomerId" type="hidden" value="">
+        <div class="profile-field"><label for="profileEmail">Email Address</label><input id="profileEmail" type="email"></div>
+        <div class="profile-field"><label for="profilePhone">Mobile Phone</label><input id="profilePhone" type="tel"></div>
+        <div class="profile-field"><label for="profileRegion">Region</label><select id="profileRegion"><option value="Southern">Southern</option><option value="Eastern">Eastern</option><option value="Western">Western</option></select></div>
       </div>
 
-      <section
-        id="ndowAutomationConsentSection"
-        style="margin-top:22px;padding:14px;border:1px solid #DBE3EC;border-radius:8px;background:#F8FAFC;"
-      >
-        <h3 style="margin:0 0 8px;color:#19304B;font-size:15px;">
-          NDOW Automated Account Access
-        </h3>
-        <div
-          id="ndowAutomationFirstLoginNotice"
-          style="display:none;margin-bottom:12px;color:#334155;font-size:13px;line-height:1.5;"
-        >
-          <strong>Optional authorization:</strong> You may authorize the portal to securely retain your NDOW login credentials in protected, restricted-access storage. They would be used only for disclosed NDOW portal functions, such as refreshing your instructor calendar assignments and related student rosters. Your credentials will never be displayed in your profile. Choosing No does not affect calendar access or manual updates. You can change this setting later in your profile.
+      <div class="profile-right-column">
+        <h3>Home Address</h3>
+        <div class="profile-field profile-full"><label for="profileAddress">Street Address</label><input id="profileAddress" type="text" placeholder="Street address"></div>
+        <div class="profile-address-row">
+          <div class="profile-field"><label for="profileCity">City</label><input id="profileCity" type="text" placeholder="City"></div>
+          <div class="profile-field profile-state"><label for="profileState">State</label><input id="profileState" type="text" maxlength="2" placeholder="NV"></div>
+          <div class="profile-field profile-zip"><label for="profileZip">ZIP</label><input id="profileZip" type="text" maxlength="10" placeholder="ZIP" onchange="geocodeProfileAddress()" onblur="geocodeProfileAddress()"></div>
         </div>
-        <label for="profileNdowAutomationConsent" style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:#19304B;">
-          <input
-            type="checkbox"
-            id="profileNdowAutomationConsent"
-            class="ndow-consent-switch"
-            aria-label="Authorize secure NDOW account use for approved automated portal functions"
-            style="width:42px;height:24px;"
-          >
-          <span>YES, authorize secure NDOW account use for approved automated portal functions</span>
-        </label>
-        <div style="margin:8px 0 0 28px;color:#64748b;font-size:12px;line-height:1.45;">
-          Unchecked means NO. You can still use the calendar and run manual updates. Changing this to No stops future automated use of your NDOW account and removes stored credentials.
+        <div class="profile-locate-row">
+          <button type="button" onclick="geocodeProfileAddress()">Locate Address</button>
+          <span>If lookup fails, enter verified latitude and longitude manually.</span>
         </div>
-        <div id="ndowCredentialSetup" style="display:none;margin:12px 0 0 26px;padding-top:10px;border-top:1px solid #e2e8f0;">
-          <div id="ndowCredentialStatus" style="font-size:11px;color:#64748b;margin-bottom:8px;">No NDOW login has been stored yet.</div>
-          <label for="profileNdowLoginEmail">NDOW login email</label>
-          <input id="profileNdowLoginEmail" type="email" autocomplete="username" placeholder="Your NDOW sign-in email" style="width:100%;box-sizing:border-box;">
-          <label for="profileNdowLoginPassword">NDOW password</label>
-          <input id="profileNdowLoginPassword" type="password" autocomplete="new-password" placeholder="Enter your NDOW password" style="width:100%;box-sizing:border-box;">
-          <button type="button" onclick="saveNdowCredentials()" style="margin-top:5px;">Save NDOW Login Securely</button>
-          <div style="font-size:11px;color:#64748b;margin-top:5px;">The password is encrypted on the portal server before storage and is never returned to this screen.</div>
+        <div class="profile-address-row">
+          <div class="profile-field"><label for="profileLatitude">Latitude</label><input id="profileLatitude" type="text" inputmode="decimal" placeholder="e.g. 36.112276"></div>
+          <div class="profile-field"><label for="profileLongitude">Longitude</label><input id="profileLongitude" type="text" inputmode="decimal" placeholder="e.g. -115.274361"></div>
         </div>
-      </section>
 
-</div>
+        <h3>Notification Preferences</h3>
+        <div class="profile-notifications">
+          <label><input type="checkbox" id="profileNotifyEmail"> Email Notifications</label>
+          <label><input type="checkbox" id="profileNotifySms"> SMS Notifications</label>
+        </div>
 
-      <h3
-        style="
-          margin-top:20px;
-          margin-bottom:10px;
-        "
-      >
-        Account Security
-      </h3>
+        <section id="ndowAutomationConsentSection">
+          <h3>NDOW Automated Account Access</h3>
+          <div id="ndowAutomationFirstLoginNotice" style="display:none;">
+            <strong>Optional authorization:</strong> You may authorize the portal to securely retain your NDOW login credentials in protected, restricted-access storage. They would be used only for disclosed NDOW portal functions, such as refreshing your instructor calendar assignments and related student rosters. Your credentials will never be displayed in your profile. Choosing No does not affect calendar access or manual updates. You can change this setting later in your profile.
+          </div>
+          <label for="profileNdowAutomationConsent" class="profile-consent-label">
+            <input type="checkbox" id="profileNdowAutomationConsent" class="ndow-consent-switch" aria-label="Authorize secure NDOW account use for approved automated portal functions">
+            <span>YES, authorize secure NDOW account use for approved automated portal functions</span>
+          </label>
+          <div class="profile-consent-help">Unchecked means NO. You can still use the calendar and run manual updates. Changing this to No stops future automated use of your NDOW account and removes stored credentials.</div>
+          <div id="ndowCredentialSetup">
+            <div id="ndowCredentialStatus">No NDOW login has been stored yet. Enter your NDOW sign-in details to enable automated assignment refresh.</div>
+            <label for="profileNdowLoginEmail">NDOW login email</label>
+            <input id="profileNdowLoginEmail" type="email" autocomplete="username" placeholder="Your NDOW sign-in email">
+            <label for="profileNdowLoginPassword">NDOW password</label>
+            <input id="profileNdowLoginPassword" type="password" autocomplete="new-password" placeholder="Enter your NDOW password">
+            <button type="button" onclick="saveNdowCredentials()">Save NDOW Login Securely</button>
+            <div class="profile-consent-help">The password is encrypted on the portal server before storage and is never returned to this screen.</div>
+          </div>
+        </section>
 
-      <button
-        style="
-          margin-top:18px;
-          width:100%;
-        "
-        onclick="openChangePinModal()"
-      >
-        Change PIN
-      </button>
-
-      <button
-        style="
-          margin-top:12px;
-          width:100%;
-        "
-        onclick="saveProfile()"
-      >
-        Save Changes
-      </button>
-
-      <div
-        id="profileMessage"
-        style="
-          margin-top:14px;
-          font-size:14px;
-          color:#374151;
-        "
-      ></div>
-
+        <h3>Account Security</h3>
+        <button type="button" onclick="openChangePinModal()">Change PIN</button>
+        <button type="button" onclick="saveProfile()">Save Changes</button>
+      </div>
+      <div id="profileMessage"></div>
     </div>
 
   </div>
@@ -22539,113 +22292,34 @@ geographic analysis.
 
 
 <style>
-/* My Profile: compact two-column field layout. */
-#profileModal > .modal-content > div[style*="margin-top:18px"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:2px;}
-#profileModal .profile-field{grid-column:auto !important;min-width:0;}
-/* Flatten legacy nested wrappers so the two-column grid can place each section. */
-#profileModal > .modal-content > div[style*="margin-top:18px"] > div:not(.profile-right-column){display:contents;}
-#profileModal .profile-address-section{grid-column:2 !important;align-self:start;}
-#profileModal .profile-right-column{grid-column:2 !important;align-self:start;}
-#profileModal .profile-address-section > div[style*="display:flex"]{min-width:0;}
-
-#profileModal .profile-address-section{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:end;}
-#profileModal .profile-address-section > h3{grid-column:1 / -1;}
-#profileModal .profile-address-section > label,#profileModal .profile-address-section > input#profileAddress{grid-column:1 / -1;}
-#profileModal .profile-address-section > div[style*="display:flex"]{grid-column:1 / -1;}
-#profileModal .profile-field{min-width:0;}
-#profileModal .profile-field input,#profileModal .profile-field select{width:100%;}
-#profileModal #profileFirstLoginMessage,#profileModal #profileMessage{grid-column:1 / -1;}
-#profileModal .profile-right-column{grid-column:2;min-width:0;}
-#profileModal .profile-right-column h3{grid-column:auto;}
-#profileModal #ndowAutomationConsentSection{grid-column:auto;}
-@media(max-width:600px){#profileModal > .modal-content > div[style*="margin-top:18px"],#profileModal .profile-address-section{grid-template-columns:1fr;}#profileModal .profile-address-section,#profileModal .profile-right-column{grid-column:1;}}
-/* My Profile: compact, low-chrome, single-line field treatment. */
-#profileModal > .modal-content{
-  width:min(760px,94vw) !important;
-  max-width:760px !important;
-  max-height:88vh !important;
-  padding:12px 18px !important;
-  font-size:11px !important;
-}
-#profileModal #profileModalTitle{
-  margin:0 42px 7px 0;
-  font-size:17px;
-  line-height:1.2;
-}
-#profileModal > .modal-content > div[style*="margin-top:18px"]{
-  margin-top:6px !important;
-}
-#profileModal label{
-  display:block;
-  font-size:10px !important;
-  line-height:1.15;
-  color:#475569;
-}
-#profileModal input:not([type="hidden"]):not([type="checkbox"]),
-#profileModal select{
-  display:block;
-  width:100%;
-  min-height:23px !important;
-  height:23px !important;
-  padding:1px 3px !important;
-  margin:1px 0 5px !important;
-  border:0 !important;
-  border-bottom:1px solid #AEBBC9 !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  box-shadow:none !important;
-  font-size:11px !important;
-  line-height:1.2;
-  color:#1F2937;
-}
-#profileModal input:focus,
-#profileModal select:focus{
-  outline:none;
-  border-bottom:2px solid #589FD6 !important;
-}
-#profileModal input[readonly]{
-  color:#64748B !important;
-}
-#profileModal h3{
-  margin-top:9px !important;
-  margin-bottom:4px !important;
-  font-size:12px !important;
-}
-#profileModal #myInstructorRequestsList{
-  max-height:125px !important;
-  margin:4px 0 7px !important;
-  font-size:10px !important;
-}
-#profileModal #ndowAutomationConsentSection{
-  margin-top:9px !important;
-  padding:8px !important;
-}
-#profileModal #ndowAutomationConsentSection h3{
-  font-size:12px !important;
-}
-#profileModal #ndowAutomationConsentSection div{
-  font-size:10px !important;
-}
-#profileModal #ndowCredentialSetup{
-  margin-top:6px !important;
-}
-#profileModal button:not(.modal-close){
-  padding:5px 9px !important;
-  font-size:10px !important;
-  margin-top:5px !important;
-}
-#profileModal .modal-close{
-  width:28px;
-  height:28px;
-  font-size:17px;
-}
-@media(max-width:650px){
-  #profileModal > .modal-content{
-    width:96vw !important;
-    max-height:92vh !important;
-    padding:10px !important;
-  }
-}
+#profileModal > .modal-content{width:min(900px,94vw)!important;max-width:900px!important;max-height:88vh!important;padding:14px 18px!important;font-size:11px!important;}
+#profileModal #profileModalTitle{font-size:17px;margin:0 42px 8px 0;}
+#profileModal .profile-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:8px;}
+#profileModal .profile-left-column,#profileModal .profile-right-column{min-width:0;}
+#profileModal .profile-field{min-width:0;margin:0 0 7px;}
+#profileModal label{display:block;font-size:10px!important;line-height:1.2;color:#475569;}
+#profileModal input:not([type=hidden]):not([type=checkbox]),#profileModal select{display:block;width:100%;box-sizing:border-box;height:24px;min-height:24px;padding:1px 3px;margin:1px 0 4px;border:0;border-bottom:1px solid #AEBBC9;border-radius:0;background:transparent;box-shadow:none;font-size:11px;line-height:1.2;color:#1F2937;}
+#profileModal input:focus,#profileModal select:focus{outline:none;border-bottom:2px solid #589FD6;}
+#profileModal h3{font-size:12px!important;margin:1px 0 7px!important;color:#19304B;}
+#profileModal .profile-full{width:100%;}
+#profileModal .profile-address-row{display:grid;grid-template-columns:minmax(0,1fr) 55px 75px;gap:8px;}
+#profileModal .profile-address-row:last-of-type{grid-template-columns:1fr 1fr;}
+#profileModal .profile-locate-row{display:flex;align-items:center;gap:8px;margin:3px 0 7px;flex-wrap:wrap;}
+#profileModal .profile-locate-row button,#profileModal .profile-right-column button{font-size:10px!important;padding:5px 8px!important;margin:4px 0!important;}
+#profileModal .profile-locate-row span,#profileModal .profile-consent-help{font-size:9px;color:#64748b;line-height:1.35;}
+#profileModal .profile-notifications{display:flex;gap:16px;margin:5px 0 10px;}
+#profileModal .profile-notifications label{display:flex;align-items:center;gap:5px;}
+#profileModal input[type=checkbox]{width:13px;height:13px;margin:0;}
+#profileModal #ndowAutomationConsentSection{border:1px solid #DBE3EC;border-radius:7px;background:#F8FAFC;padding:8px;margin:6px 0 10px;}
+#profileModal #ndowAutomationConsentSection h3{margin:0 0 6px!important;}
+#profileModal #ndowAutomationFirstLoginNotice{font-size:10px;line-height:1.4;margin-bottom:7px;color:#334155;}
+#profileModal .profile-consent-label{display:flex;align-items:flex-start;gap:7px;font-weight:600;color:#19304B;}
+#profileModal .profile-consent-label input{flex:0 0 auto;margin-top:1px;}
+#profileModal .profile-consent-help{margin:5px 0;}
+#profileModal #ndowCredentialSetup{margin:7px 0 0;padding-top:7px;border-top:1px solid #e2e8f0;}
+#profileModal #ndowCredentialStatus{font-size:10px;color:#64748b;margin-bottom:5px;}
+#profileModal #profileMessage{grid-column:1/-1;font-size:11px;margin-top:8px;}
+@media(max-width:650px){#profileModal > .modal-content{width:96vw!important;max-height:92vh!important;padding:10px!important;}#profileModal .profile-layout{grid-template-columns:1fr;gap:10px;}}
 </style>
 
 
