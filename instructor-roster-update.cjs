@@ -1,0 +1,135 @@
+const fs = require('fs');
+const puppeteer = require('puppeteer');
+
+const EVENTS_PATH = 'events.json';
+const BASE_URL = 'https://nevada.events.licensing.app';
+const CUTOFF_DAYS = 15;
+
+function validRoster(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) return false;
+  if (rows.some(row => !String(row.name || '').trim() || !String(row.customerId || '').trim())) return false;
+  return true;
+}
+
+(async () => {
+  if (!process.env.NDOW_EMAIL || !process.env.NDOW_PASSWORD) {
+    throw new Error('NDOW_EMAIL and NDOW_PASSWORD are required.');
+  }
+
+  const feed = JSON.parse(fs.readFileSync(EVENTS_PATH, 'utf8'));
+  if (!Array.isArray(feed.events) || feed.events.length === 0) {
+    throw new Error('events.json has no events array. No files were changed.');
+  }
+
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - CUTOFF_DAYS);
+  cutoff.setHours(0, 0, 0, 0);
+
+  const targets = feed.events.filter(event => {
+    if (!event.id || !event.url) return false;
+    const parsed = new Date(event.date);
+    return !event.date || Number.isNaN(parsed.getTime()) || parsed >= cutoff;
+  });
+
+  const browser = await puppeteer.launch({
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox']
+  });
+
+  let updated = 0;
+  let skipped = 0;
+
+  try {
+    const page = await browser.newPage();
+    page.setDefaultNavigationTimeout(60000);
+    await page.setRequestInterception(true);
+    page.on('request', request => {
+      if (['image', 'font', 'stylesheet', 'media'].includes(request.resourceType())) {
+        request.abort();
+      } else {
+        request.continue();
+      }
+    });
+
+    await page.goto(BASE_URL + '/dashboard/em/assigned_programs_events', {
+      waitUntil: 'domcontentloaded'
+    });
+
+    if (await page.$('input[type="password"]')) {
+      await page.type('input[type="email"]', process.env.NDOW_EMAIL);
+      await page.type('input[type="password"]', process.env.NDOW_PASSWORD);
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+        page.click('button[type="submit"]')
+      ]);
+    }
+
+    for (const event of targets) {
+      const instructorUrl = event.instructorUrl ||
+        String(event.url).replace(/\/$/, '') + '/event_instructors';
+
+      try {
+        await page.goto(instructorUrl, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => {
+          const node = document.querySelector(
+            '[data-react-class="instructors/SearchInstructorsForm"]'
+          );
+          const raw = node?.getAttribute('data-react-props');
+          if (!raw || raw.trim().length < 3) return false;
+          try {
+            const props = JSON.parse(raw.replace(/&quot;/g, '"'));
+            return Array.isArray(props.instructors) && props.instructors.length > 0;
+          } catch {
+            return false;
+          }
+        }, { timeout: 20000 });
+
+        const roster = await page.evaluate(() => {
+          const node = document.querySelector(
+            '[data-react-class="instructors/SearchInstructorsForm"]'
+          );
+          if (!node) return [];
+          const raw = node.getAttribute('data-react-props') || '';
+          const props = JSON.parse(raw.replace(/&quot;/g, '"'));
+          return (props.instructors || []).map(item => ({
+            name: [item.customer?.first_name, item.customer?.last_name]
+              .filter(Boolean).join(' ').trim(),
+            role: item.is_primary ? 'PRIMARY' : 'ASSISTANT',
+            email: item.customer?.email_address || '',
+            customerId: String(item.customer_id || '')
+          }));
+        });
+
+        if (!validRoster(roster)) {
+          skipped++;
+          console.warn('PRESERVED EXISTING ROSTER: incomplete or invalid NDOW data', event.id);
+          continue;
+        }
+
+        event.instructors = roster;
+        updated++;
+        console.log('UPDATED INSTRUCTOR ROSTER', event.id, 'count:', roster.length);
+      } catch (error) {
+        skipped++;
+        console.warn('PRESERVED EXISTING ROSTER: scrape failed', event.id, error.message);
+      }
+    }
+
+    if (updated === 0) {
+      throw new Error('No valid instructor rosters were retrieved. events.json was not changed.');
+    }
+
+    feed.lastUpdated = new Date().toISOString();
+    fs.writeFileSync(EVENTS_PATH, JSON.stringify(feed, null, 2) + '\n');
+    console.log(JSON.stringify({
+      eventsChecked: targets.length,
+      rostersUpdated: updated,
+      rostersPreserved: skipped
+    }, null, 2));
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error('INSTRUCTOR ASSIGNMENT UPDATE FAILED:', error);
+  process.exit(1);
+});

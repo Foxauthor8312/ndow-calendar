@@ -208,6 +208,27 @@ button:hover{
   opacity:.9;
 }
 	
+.ndow-instructor-spinner{
+  display:inline-block;
+  width:14px;
+  height:14px;
+  border:2px solid rgba(255,255,255,.35);
+  border-top-color:#FFFFFF;
+  border-radius:50%;
+  animation:ndowInstructorSpin .8s linear infinite;
+  vertical-align:-2px;
+  flex:0 0 auto;
+}
+.ndow-instructor-spinner-large{
+  width:25px;
+  height:25px;
+  border:3px solid #DBE3EC;
+  border-top-color:#19304B;
+}
+@keyframes ndowInstructorSpin{
+  to{transform:rotate(360deg);}
+}
+
 @keyframes ndowSyncSpin{
   to{
     transform:rotate(360deg);
@@ -16544,6 +16565,37 @@ function renderSystemConsole(){
   Update Rosters
 </button>
 
+<button
+  type="button"
+  onclick="runInstructorAssignmentUpdate()"
+  style="
+    background:#19304B;
+    border:1px solid #589FD6;
+    color:white;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    margin-left:10px;
+  "
+>
+  Update Instructors
+</button>
+
+<div
+  id="instructorAssignmentProgress"
+  style="
+    display:none;
+    margin-top:12px;
+    padding:12px;
+    background:#F8FAFC;
+    border:1px solid #DBE3EC;
+    border-radius:6px;
+    color:#19304B;
+    font-size:13px;
+  "
+></div>
+
 <div
   id="rosterUpdateProgress"
   style="
@@ -17385,6 +17437,74 @@ async function loadPublicConfig() {
     publicConfig
   );
 
+}
+
+async function runInstructorAssignmentUpdate() {
+  if (!confirm('Update the complete instructor assignments from NDOW now? This may take several minutes.')) {
+    return;
+  }
+
+  const button = document.querySelector('button[onclick="runInstructorAssignmentUpdate()"]');
+  const panel = document.getElementById('instructorAssignmentProgress');
+  if (button) {
+    button.disabled = true;
+    button.style.opacity = '0.75';
+    button.style.cursor = 'wait';
+    button.innerHTML = '<span class="ndow-instructor-spinner" aria-hidden="true"></span> Updating...';
+  }
+  if (panel) {
+    panel.style.display = 'block';
+    panel.style.color = '#19304B';
+    panel.innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="ndow-instructor-spinner ndow-instructor-spinner-large" aria-hidden="true"></span>
+        <div>
+          <strong>Updating instructor assignments from NDOW...</strong>
+          <div style="margin-top:4px;">This can take several minutes. Please leave this window open while the update starts.</div>
+        </div>
+      </div>
+    `;
+  }
+
+  try {
+    const response = await fetch(
+      'https://ndow-calendar-server.onrender.com/api/run-instructor-assignment-update',
+      { method: 'POST' }
+    );
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Unable to start instructor assignment update.');
+    }
+
+    if (panel) {
+      panel.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="ndow-instructor-spinner ndow-instructor-spinner-large" aria-hidden="true"></span>
+          <div>
+            <strong style="color:#19304B;">Instructor update is running.</strong>
+            <div style="margin-top:4px;">NDOW assignments are being checked event by event. Keep this window open or check the workflow below.</div>
+            <div style="margin-top:7px;">
+              <a href="${result.workflowUrl}" target="_blank" rel="noopener noreferrer"
+                 style="color:#2563eb;font-weight:600;">View live update progress in GitHub Actions</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  } catch (error) {
+    console.error('Instructor assignment update start failed:', error);
+    if (panel) {
+      panel.innerHTML = 'Could not start instructor update: ' + error.message;
+      panel.style.color = '#b91c1c';
+    }
+    if (button) {
+      button.disabled = false;
+      button.style.opacity = '';
+      button.style.cursor = 'pointer';
+      button.textContent = 'Update Instructors';
+    }
+    alert('Instructor assignment update could not be started: ' + error.message);
+  }
 }
 
 async function runRosterUpdate() {
