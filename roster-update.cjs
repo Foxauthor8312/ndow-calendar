@@ -32,9 +32,6 @@ const path = require('path');
 const createSession =
     require('./ndow-session.cjs');
 
-const syncEvents =
-    require('./ndow-scraper/event-repository.cjs');
-
 const scrapeRoster =
     require('./ndow-scraper/roster-scraper.cjs');
 
@@ -114,18 +111,13 @@ async function scrapeRegistrationSummary(page, eventId) {
         data.events || [];
 
     //----------------------------------------------------------------------
-    // Synchronize events table
+    // Roster updates use existing event records and NDOW event numbers.
+    // Do not run event/address matching here; it is unrelated to roster
+    // retrieval and belongs to the separate event synchronization process.
     //----------------------------------------------------------------------
 
-    await syncEvents(
-        supabase,
-        events
-    );
-
-    console.log(
-        `Events Loaded : ${events.length}`
-    );
-
+    console.log(`Events Loaded : ${events.length}`);
+    console.log('Address matching skipped; roster lookup uses NDOW event numbers.');
     console.log('');
 
     //----------------------------------------------------------------------
