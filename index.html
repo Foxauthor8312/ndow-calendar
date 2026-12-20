@@ -15876,6 +15876,23 @@ ${comparisonHtml}
   </button>
 
   <button class="admin-button dashboard-tool-button"
+    onclick="runInstructorAssignmentUpdate();"
+    title="Refresh instructor assignments for upcoming and recent NDOW events.">
+    <span class="dashboard-button-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 7v5h-5"/>
+        <path d="M4 17v-5h5"/>
+        <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/>
+      </svg>
+    </span>
+    <span>Update Instructors</span>
+  </button>
+
+  <div id="instructorAssignmentProgress"
+    style="display:none; grid-column:1/-1; margin-top:4px; padding:12px; background:#F8FAFC; border:1px solid #DBE3EC; border-radius:6px; color:#19304B; font-size:13px;">
+  </div>
+
+  <button class="admin-button dashboard-tool-button"
     onclick="closeDashboard(); openProfileModal();"
     title="View and update your personal NDOW instructor profile and email history.">
     <span class="dashboard-button-icon">
@@ -16564,37 +16581,6 @@ function renderSystemConsole(){
 >
   Update Rosters
 </button>
-
-<button
-  type="button"
-  onclick="runInstructorAssignmentUpdate()"
-  style="
-    background:#19304B;
-    border:1px solid #589FD6;
-    color:white;
-    padding:10px 14px;
-    border-radius:8px;
-    cursor:pointer;
-    font-weight:600;
-    margin-left:10px;
-  "
->
-  Update Instructors
-</button>
-
-<div
-  id="instructorAssignmentProgress"
-  style="
-    display:none;
-    margin-top:12px;
-    padding:12px;
-    background:#F8FAFC;
-    border:1px solid #DBE3EC;
-    border-radius:6px;
-    color:#19304B;
-    font-size:13px;
-  "
-></div>
 
 <div
   id="rosterUpdateProgress"
