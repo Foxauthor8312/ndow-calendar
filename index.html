@@ -18355,9 +18355,8 @@ const geoRegionSelect =
 
 if(geoRegionSelect){
 
-  geoRegionSelect.value =
-    'Western';
-
+  geoRegionSelect.value = 'ALL';
+  initializeGeoYearFilter();
   loadGeoCounties();
 
 }
@@ -20837,6 +20836,19 @@ id="adminSidebar"
   <div class="geo-card">
 
     <div class="geo-title">
+      Reporting Year
+    </div>
+
+    <select
+      id="geoYearSelect"
+      class="contact-select"
+      aria-label="Reporting year"
+      onchange="loadGeoCounties()"
+    >
+      <option value="">All Years</option>
+    </select>
+
+    <div class="geo-title" style="margin-top:8px !important;">
       Date Range
     </div>
 
@@ -23272,15 +23284,58 @@ function printGeoAnalysisReport(){
 
 }
 
+function initializeGeoYearFilter(){
+
+  const select = document.getElementById('geoYearSelect');
+  if(!select) return;
+
+  const currentYear = new Date().getFullYear();
+  const preferredYear = Number(
+    getUserPreferences?.().reporting_year || currentYear
+  );
+
+  const years = [...new Set(
+    (events || [])
+      .map(event => {
+        const date = new Date(event.date);
+        return Number.isNaN(date.getTime()) ? null : date.getFullYear();
+      })
+      .filter(Boolean)
+  )];
+
+  years.push(currentYear, preferredYear);
+
+  const availableYears = [...new Set(years)]
+    .filter(year => year >= 2026 && year <= currentYear + 5)
+    .sort((a,b) => b-a);
+
+  select.innerHTML =
+    '<option value="">All Years</option>' +
+    availableYears.map(year =>
+      '<option value="' + year + '">' + year + '</option>'
+    ).join('');
+
+  select.value = availableYears.includes(preferredYear)
+    ? String(preferredYear)
+    : String(currentYear);
+}
+
+function getGeoYearFilteredEvents(sourceEvents){
+
+  const selectedYear = document.getElementById('geoYearSelect')?.value;
+  if(!selectedYear) return sourceEvents;
+
+  const year = Number(selectedYear);
+  return sourceEvents.filter(event => {
+    const date = new Date(event.date);
+    return !Number.isNaN(date.getTime()) && date.getFullYear() === year;
+  });
+}
+
 function clearGeoDates(){
 
-  document.getElementById(
-    'geoStartDate'
-  ).value = '';
-
-  document.getElementById(
-    'geoEndDate'
-  ).value = '';
+  document.getElementById('geoStartDate').value = '';
+  document.getElementById('geoEndDate').value = '';
 
   loadGeoCounties();
 
@@ -23387,24 +23442,13 @@ const endDate =
 
 let filteredEvents = [];
 
-if(
-  !region ||
-  region === 'ALL'
-){
-
-  filteredEvents =
-    events.filter(
-      e => e.region
-    );
-
+if(!region || region === 'ALL'){
+  filteredEvents = events.filter(e => e.region);
 } else {
-
-  filteredEvents =
-    events.filter(
-      e => e.region === region
-    );
-
+  filteredEvents = events.filter(e => e.region === region);
 }
+
+filteredEvents = getGeoYearFilteredEvents(filteredEvents);
 
 if(startDate){
 
@@ -23839,7 +23883,7 @@ function showAnalyticsCategoryEvents(category, region) {
     );
 
   const countyEvents =
-    events.filter(
+    getGeoYearFilteredEvents(events).filter(
       e => e.county === county
     );
 
@@ -23847,7 +23891,7 @@ const region =
   countyEvents[0]?.region;
 
 const regionalEvents =
-  events.filter(
+  getGeoYearFilteredEvents(events).filter(
     e => e.region === region
   );
 
