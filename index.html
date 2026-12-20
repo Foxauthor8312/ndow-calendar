@@ -22415,6 +22415,7 @@ geographic analysis.
 </div>
 </div>
 
+<div class="profile-right-column">
       <h3
         style="
           margin-top:20px;
@@ -22490,6 +22491,8 @@ geographic analysis.
         </div>
       </section>
 
+</div>
+
       <h3
         style="
           margin-top:20px;
@@ -22539,14 +22542,17 @@ geographic analysis.
 /* My Profile: compact two-column field layout. */
 #profileModal > .modal-content > div[style*="margin-top:18px"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:2px;}
 #profileModal .profile-field{grid-column:auto !important;min-width:0;}
-#profileModal .profile-address-section{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:end;}
+#profileModal .profile-address-section{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:end;}
 #profileModal .profile-address-section > h3{grid-column:1 / -1;}
 #profileModal .profile-address-section > label,#profileModal .profile-address-section > input#profileAddress{grid-column:1 / -1;}
 #profileModal .profile-address-section > div[style*="display:flex"]{grid-column:1 / -1;}
 #profileModal .profile-field{min-width:0;}
 #profileModal .profile-field input,#profileModal .profile-field select{width:100%;}
-#profileModal #profileFirstLoginMessage,#profileModal h3,#profileModal #myInstructorRequestsList,#profileModal #ndowAutomationConsentSection,#profileModal #profileMessage{grid-column:1 / -1;}
-@media(max-width:600px){#profileModal > .modal-content > div[style*="margin-top:18px"],#profileModal .profile-address-section{grid-template-columns:1fr;}}
+#profileModal #profileFirstLoginMessage,#profileModal #profileMessage{grid-column:1 / -1;}
+#profileModal .profile-right-column{grid-column:2;min-width:0;}
+#profileModal .profile-right-column h3{grid-column:auto;}
+#profileModal #ndowAutomationConsentSection{grid-column:auto;}
+@media(max-width:600px){#profileModal > .modal-content > div[style*="margin-top:18px"],#profileModal .profile-address-section{grid-template-columns:1fr;}#profileModal .profile-address-section,#profileModal .profile-right-column{grid-column:1;}}
 /* My Profile: compact, low-chrome, single-line field treatment. */
 #profileModal > .modal-content{
   width:min(760px,94vw) !important;
