@@ -2760,6 +2760,30 @@ async function submitForgotPin(){
 
 </header>
 
+<!-- Global instructor update activity panel.
+     Kept outside dashboard and workspace content so it remains visible
+     while the user navigates around the portal. -->
+<div id="instructorAssignmentProgress"
+  role="status"
+  aria-live="polite"
+  style="
+    display:none;
+    position:fixed;
+    top:64px;
+    right:16px;
+    z-index:100010;
+    width:min(440px, calc(100vw - 32px));
+    box-sizing:border-box;
+    padding:14px 16px;
+    background:#FFFFFF;
+    border:1px solid #DBE3EC;
+    border-left:4px solid #589FD6;
+    border-radius:8px;
+    box-shadow:0 8px 26px rgba(25,48,75,.20);
+    color:#19304B;
+    font-size:13px;
+  ">
+</div>
 
 
 <div class="legend">
@@ -15893,10 +15917,6 @@ ${comparisonHtml}
   <div style="grid-column:1/-1; margin:2px 0 6px; padding:9px 11px; background:#F8FAFC; border:1px solid #DBE3EC; border-left:3px solid #589FD6; border-radius:5px; color:#475569; font-size:11px; line-height:1.45;">
     <strong style="display:block; color:#19304B; margin-bottom:3px;">When should I use this?</strong>
     Run this only if your name is missing from an event in the calendar, but you know you are already listed as an instructor for that event in the NDOW system. This refresh checks the instructor assignments directly from NDOW. It is not a way to request or add yourself to an event.
-  </div>
-
-  <div id="instructorAssignmentProgress"
-    style="display:none; grid-column:1/-1; margin-top:4px; padding:12px; background:#F8FAFC; border:1px solid #DBE3EC; border-radius:6px; color:#19304B; font-size:13px;">
   </div>
 
   <button class="admin-button dashboard-tool-button"
