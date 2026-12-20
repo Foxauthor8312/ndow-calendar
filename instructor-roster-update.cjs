@@ -138,7 +138,10 @@ function validRoster(rows) {
           continue;
         }
 
-        await page.waitForFunction(() => {
+        // If NDOW does not expose the instructor form for this event,
+        // the signed-in account is not permitted to view its roster (or NDOW
+        // did not serve the page). Do not wait through a long scrape timeout.
+        const rosterFormAvailable = await page.waitForFunction(() => {
           const node = document.querySelector(
             '[data-react-class="instructors/SearchInstructorsForm"]'
           );
@@ -150,7 +153,13 @@ function validRoster(rows) {
           } catch {
             return false;
           }
-        }, { timeout: 6000 });
+        }, { timeout: 2500 }).then(() => true).catch(() => false);
+
+        if (!rosterFormAvailable) {
+          skipped++;
+          console.log('SKIPPED NDOW ACCESS: instructor roster was not exposed for event', event.id);
+          continue;
+        }
 
         const roster = await page.evaluate(() => {
           const node = document.querySelector(
