@@ -48,5 +48,5 @@ jobs:
           # Another calendar workflow may update events.json while this job is
           # scraping. Rebase the generated feed onto the latest main branch and
           # keep this run's refreshed instructor assignments if that file conflicts.
-          git pull --rebase -X theirs origin main
+          git pull --rebase --autostash -X theirs origin main
           git push
