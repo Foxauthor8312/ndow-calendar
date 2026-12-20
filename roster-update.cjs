@@ -177,20 +177,48 @@ async function scrapeRegistrationSummary(page, eventId) {
 
     }
 
+    // NDOW only permits the signed-in account to view an event roster
+    // when that account is assigned as an instructor. Use the already-published
+    // instructor assignments in events.json to filter the queue before making
+    // any NDOW page requests.
+    const accountEmail = String(process.env.NDOW_EMAIL || '').trim().toLowerCase();
+    if (!accountEmail) {
+        throw new Error('NDOW_EMAIL is required to identify events assigned to this account.');
+    }
+
+    const authorizedEventIds = new Set(
+        events
+            .filter(item => Array.isArray(item.instructors) &&
+                item.instructors.some(instructor =>
+                    String(instructor.email || '').trim().toLowerCase() === accountEmail
+                ))
+            .map(item => String(item.id))
+    );
+
+    const authorizedQueue = queue.filter(event =>
+        authorizedEventIds.has(String(event.event_id))
+    );
+
     console.log(
-        `Events To Process : ${queue.length}`
+        `Events In Date Range : ${queue.length}`
+    );
+    console.log(
+        `Events Assigned To Signed-In Instructor : ${authorizedQueue.length}`
+    );
+    console.log(
+        `Events Skipped Before NDOW Scrape : ${queue.length - authorizedQueue.length}`
     );
 
     console.log('');
 
     //----------------------------------------------------------------------
-    // Process events
+    // Process only events where this NDOW account is listed as an instructor
     //----------------------------------------------------------------------
 
     let processed = 0;
     let failed = 0;
 
-    for (const event of queue) {
+    for (const event of authorizedQueue) {
 
         try {
 
