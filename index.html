@@ -14643,6 +14643,12 @@ async function saveProfile(){
 
     }
 
+    // Show the success confirmation for 4.5 seconds before closing.
+    // This runs only after the server confirms the profile save.
+    if(!profileFirstLoginMode){
+      window.setTimeout(() => closeProfileModal(), 4500);
+    }
+
 
     /*
     ----------------------------------------------
@@ -22292,7 +22298,7 @@ geographic analysis.
 
 
 <style>
-#profileModal > .modal-content{width:min(900px,94vw)!important;max-width:900px!important;max-height:88vh!important;padding:14px 18px!important;font-size:11px!important;}
+#profileModal > .modal-content{width:min(900px,94vw)!important;max-width:900px!important;height:auto!important;max-height:calc(100vh - 48px)!important;padding:14px 18px!important;font-size:11px!important;}
 #profileModal #profileModalTitle{font-size:17px;margin:0 42px 8px 0;}
 #profileModal .profile-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:8px;}
 #profileModal .profile-left-column,#profileModal .profile-right-column{min-width:0;}
