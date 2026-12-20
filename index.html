@@ -18355,7 +18355,7 @@ const geoRegionSelect =
 
 if(geoRegionSelect){
 
-  geoRegionSelect.value = 'ALL';
+  geoRegionSelect.value = 'Western';
   initializeGeoYearFilter();
   loadGeoCounties();
 
@@ -23306,7 +23306,7 @@ function initializeGeoYearFilter(){
   years.push(currentYear, preferredYear);
 
   const availableYears = [...new Set(years)]
-    .filter(year => year >= 2026 && year <= currentYear + 5)
+    .filter(year => year <= currentYear + 5)
     .sort((a,b) => b-a);
 
   select.innerHTML =
