@@ -186,6 +186,17 @@ function validRoster(rows) {
       }
     }
 
+    await reportProgress();
+    if (progressId && process.env.PROGRESS_TOKEN) {
+      try {
+        await fetch(progressUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-progress-token': process.env.PROGRESS_TOKEN },
+          body: JSON.stringify({ progressId, total: targets.length, processed, updated, skipped, percent: 100, status: 'scraped' })
+        });
+      } catch {}
+    }
+
     if (updated === 0) {
       throw new Error('No valid instructor rosters were retrieved. events.json was not changed.');
     }
