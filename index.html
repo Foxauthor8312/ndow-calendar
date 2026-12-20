@@ -2760,32 +2760,6 @@ async function submitForgotPin(){
 
 </header>
 
-<!-- Global instructor update activity panel.
-     Kept outside dashboard and workspace content so it remains visible
-     while the user navigates around the portal. -->
-<div id="instructorAssignmentProgress"
-  role="status"
-  aria-live="polite"
-  style="
-    display:none;
-    position:fixed;
-    top:64px;
-    right:16px;
-    z-index:100010;
-    width:min(440px, calc(100vw - 32px));
-    box-sizing:border-box;
-    padding:14px 16px;
-    background:#FFFFFF;
-    border:1px solid #DBE3EC;
-    border-left:4px solid #589FD6;
-    border-radius:8px;
-    box-shadow:0 8px 26px rgba(25,48,75,.20);
-    color:#19304B;
-    font-size:13px;
-  ">
-</div>
-
-
 <div class="legend">
 	
 <div
@@ -3366,6 +3340,8 @@ async function submitForgotPin(){
     border-radius:8px;
     overflow:hidden;
     box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
   "
 >
 
@@ -3445,13 +3421,33 @@ async function submitForgotPin(){
   id="proposedEventsList"
   style="
     padding:10px;
-    height:calc(100vh - 190px);
+    flex:1 1 auto;
+    min-height:0;
     overflow-y:auto;
     overflow-x:hidden;
     box-sizing:border-box;
   "
 >
   Loading...
+</div>
+
+<div id="instructorAssignmentProgress"
+  role="status"
+  aria-live="polite"
+  style="
+    display:none;
+    flex:0 0 auto;
+    margin:8px;
+    padding:12px;
+    background:#F8FAFC;
+    border:1px solid #DBE3EC;
+    border-left:3px solid #589FD6;
+    border-radius:6px;
+    color:#19304B;
+    font-size:12px;
+    line-height:1.45;
+    box-sizing:border-box;
+  ">
 </div>
 
 </div>
