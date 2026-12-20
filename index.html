@@ -17571,7 +17571,7 @@ async function runInstructorAssignmentUpdate() {
     const checkStatus = async () => {
       try {
         const statusResponse = await fetch(
-          'https://ndow-calendar-server.onrender.com/api/instructor-assignment-update-status?dispatchTime=' + encodeURIComponent(result.dispatchTime),
+          'https://ndow-calendar-server.onrender.com/api/instructor-assignment-update-status?dispatchTime=' + encodeURIComponent(result.dispatchTime) + '&progressId=' + encodeURIComponent(result.progressId),
           { method: 'GET', headers }
         );
         const statusResult = await statusResponse.json();
@@ -17599,9 +17599,9 @@ async function runInstructorAssignmentUpdate() {
         if (p) {
           const pct = Math.max(0, Math.min(100, Number(p.percent || 0)));
           showStatus('Instructor assignment refresh: ' + pct + '%',
-            '<div style="height:9px;background:#DBE3EC;border-radius:8px;overflow:hidden;margin:7px 0;"><div style="height:100%;width:' + pct + '%;background:#589FD6;transition:width .25s;border-radius:8px;"></div></div>' +
-            '<div>' + Number(p.processed || 0) + ' of ' + Number(p.total || 0) + ' events checked</div>' +
-            '<div style="font-size:11px;color:#64748b;margin-top:3px;">Updated: ' + Number(p.updated || 0) + ' &nbsp; Skipped: ' + Number(p.skipped || 0) + '</div>');
+            '<div style="display:flex;justify-content:space-between;gap:10px;font-weight:600;margin:8px 0 5px;"><span>' + Number(p.processed || 0) + ' of ' + Number(p.total || 0) + ' events checked</span><span>' + pct + '%</span></div>' +
+            '<div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Instructor assignment update progress" style="height:12px;background:#DBE3EC;border-radius:8px;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:#589FD6;transition:width .4s ease;border-radius:8px;"></div></div>' +
+            '<div style="font-size:11px;color:#64748b;margin-top:6px;">Updated: ' + Number(p.updated || 0) + ' &nbsp; Skipped: ' + Number(p.skipped || 0) + '</div>');
         } else {
           showStatus('Instructor update is running...', statusResult.currentStep || 'Preparing event checks...');
         }
