@@ -13362,6 +13362,11 @@ function openProfileModal(){
       'profileFirstLoginMessage'
     );
 
+  const ndowConsentNotice = document.getElementById('ndowAutomationFirstLoginNotice');
+  if(ndowConsentNotice){
+    ndowConsentNotice.style.display = profileFirstLoginMode ? 'block' : 'none';
+  }
+
   if(firstLoginMessage){
 
     firstLoginMessage.style.display =
@@ -13471,6 +13476,8 @@ async function loadProfile(){
       if(notifyEmail) notifyEmail.checked = !!user.notify_email;
       const notifySms = document.getElementById('profileNotifySms');
       if(notifySms) notifySms.checked = !!user.notify_sms;
+      const ndowConsent = document.getElementById('profileNdowAutomationConsent');
+      if(ndowConsent) ndowConsent.checked = false;
       const message = document.getElementById('profileMessage');
       if(message) message.textContent = '';
       updateProfileRequiredHighlights();
@@ -13642,6 +13649,11 @@ async function loadProfile(){
       notifySms.checked =
         !!profile.notify_sms;
 
+    }
+
+    const ndowConsent = document.getElementById('profileNdowAutomationConsent');
+    if(ndowConsent){
+      ndowConsent.checked = profile.ndow_automation_consent === true;
     }
 
 
@@ -14401,6 +14413,9 @@ async function saveProfile(){
                 'profileNotifySms'
               ).checked,
 
+            ndow_automation_consent:
+              document.getElementById('profileNdowAutomationConsent')?.checked === true,
+
             home_address:
               homeAddress,
 
@@ -14483,6 +14498,9 @@ async function saveProfile(){
       document.getElementById(
         'profileNotifySms'
       ).checked;
+
+    user.ndow_automation_consent =
+      document.getElementById('profileNdowAutomationConsent')?.checked === true;
 
     user.home_address =
       homeAddress;
@@ -22447,6 +22465,32 @@ geographic analysis.
         </label>
 
       </div>
+
+      <section
+        id="ndowAutomationConsentSection"
+        style="margin-top:22px;padding:14px;border:1px solid #DBE3EC;border-radius:8px;background:#F8FAFC;"
+      >
+        <h3 style="margin:0 0 8px;color:#19304B;font-size:15px;">
+          NDOW Automated Account Access
+        </h3>
+        <div
+          id="ndowAutomationFirstLoginNotice"
+          style="display:none;margin-bottom:12px;color:#334155;font-size:13px;line-height:1.5;"
+        >
+          <strong>Optional authorization:</strong> You may authorize the portal to securely retain your NDOW login credentials in protected, restricted-access storage. They would be used only for disclosed NDOW portal functions, such as refreshing your instructor calendar assignments and related student rosters. Your credentials will never be displayed in your profile. Choosing No does not affect calendar access or manual updates. You can change this setting later in your profile.
+        </div>
+        <label for="profileNdowAutomationConsent" style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:#19304B;">
+          <input
+            type="checkbox"
+            id="profileNdowAutomationConsent"
+            style="width:18px;height:18px;accent-color:#19304B;"
+          >
+          <span>YES, authorize secure NDOW account use for approved automated portal functions</span>
+        </label>
+        <div style="margin:8px 0 0 28px;color:#64748b;font-size:12px;line-height:1.45;">
+          Unchecked means NO. You can still use the calendar and run manual updates. Changing this to No stops future automated use of your NDOW account.
+        </div>
+      </section>
 
       <h3
         style="
