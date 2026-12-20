@@ -22227,117 +22227,14 @@ geographic analysis.
 
     <div style="margin-top:18px;">
 
-      <div class="profile-field"><div class="profile-field"><div class="profile-field"><div class="profile-field"><div class="profile-field"><label>
-        Username
-      </label>
+      <div class="profile-field"><div class="profile-field"><div class="profile-field"><div class="profile-field"><div class="profile-field"><div class="profile-field"><label for="profileUsername">Username</label><input id="profileUsername" readonly></div>
+<div class="profile-field"><label for="profileFullName">Full Name (from NDOW)</label><input id="profileFullName" type="text" readonly aria-readonly="true"></div>
+<input id="profileCustomerId" type="hidden" value="">
+<div class="profile-field"><label for="profileEmail">Email Address</label><input id="profileEmail" type="email"></div>
+<div class="profile-field"><label for="profilePhone">Mobile Phone</label><input id="profilePhone" type="tel"></div>
+<div class="profile-field"><label for="profileRegion">Region</label><select id="profileRegion"><option value="Southern">Southern</option><option value="Eastern">Eastern</option><option value="Western">Western</option></select></div>
 
-      <input
-        id="profileUsername"
-        readonly
-        style="
-          width:100%;
-          padding:10px;
-          margin-top:6px;
-          margin-bottom:14px;
-          border:1px solid #d1d5db;
-          border-radius:8px;
-          box-sizing:border-box;
-          background:#f3f4f6;
-          color:#6b7280;
-        "
-      >
-
-      <label for="profileFullName">
-        Full Name (from NDOW)
-      </label>
-
-      <input
-        id="profileFullName"
-        type="text"
-        readonly
-        aria-readonly="true"
-        style="
-          width:100%;
-          padding:10px;
-          margin-top:6px;
-          margin-bottom:14px;
-          border:1px solid #d1d5db;
-          border-radius:8px;
-          box-sizing:border-box;
-          background:#f3f4f6;
-          color:#6b7280;
-        "
-      >
-
-      <input id="profileCustomerId" type="hidden" value="">
-
-      <label for="profileEmail">
-        Email Address
-      </label>
-
-      <input
-        id="profileEmail"
-        type="email"
-        style="
-          width:100%;
-          padding:10px;
-          margin-top:6px;
-          margin-bottom:14px;
-          border:1px solid #d1d5db;
-          border-radius:8px;
-          box-sizing:border-box;
-        "
-      >
-
-      <label>
-        Mobile Phone
-      </label>
-
-      <input
-        id="profilePhone"
-        type="tel"
-        style="
-          width:100%;
-          padding:10px;
-          margin-top:6px;
-          margin-bottom:14px;
-          border:1px solid #d1d5db;
-          border-radius:8px;
-          box-sizing:border-box;
-        "
-      >
-
-      <label>
-        Region
-      </label>
-
-      <select
-        id="profileRegion"
-        style="
-          width:100%;
-          padding:10px;
-          margin-top:6px;
-          margin-bottom:14px;
-          border:1px solid #d1d5db;
-          border-radius:8px;
-          box-sizing:border-box;
-        "
-      >
-
-        <option value="Southern">
-          Southern
-        </option>
-
-        <option value="Eastern">
-          Eastern
-        </option>
-
-        <option value="Western">
-          Western
-        </option>
-
-      </select></div></div></div></div></div>
-
+<div class="profile-address-section">
    <h3
   style="
     margin-top:20px;
@@ -22516,6 +22413,8 @@ geographic analysis.
   </div>
 
 </div>
+</div>
+
         <h3
           style="
             margin-top:20px;
@@ -22668,10 +22567,15 @@ geographic analysis.
 <style>
 /* My Profile: compact two-column field layout. */
 #profileModal > .modal-content > div[style*="margin-top:18px"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:2px;}
+#profileModal .profile-field{grid-column:auto !important;min-width:0;}
+#profileModal .profile-address-section{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:end;}
+#profileModal .profile-address-section > h3{grid-column:1 / -1;}
+#profileModal .profile-address-section > label,#profileModal .profile-address-section > input#profileAddress{grid-column:1 / -1;}
+#profileModal .profile-address-section > div[style*="display:flex"]{grid-column:1 / -1;}
 #profileModal .profile-field{min-width:0;}
 #profileModal .profile-field input,#profileModal .profile-field select{width:100%;}
 #profileModal #profileFirstLoginMessage,#profileModal h3,#profileModal #myInstructorRequestsList,#profileModal #ndowAutomationConsentSection,#profileModal #profileMessage{grid-column:1 / -1;}
-@media(max-width:600px){#profileModal > .modal-content > div[style*="margin-top:18px"]{grid-template-columns:1fr;}}
+@media(max-width:600px){#profileModal > .modal-content > div[style*="margin-top:18px"],#profileModal .profile-address-section{grid-template-columns:1fr;}}
 /* My Profile: compact, low-chrome, single-line field treatment. */
 #profileModal > .modal-content{
   width:min(760px,94vw) !important;
