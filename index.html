@@ -22227,7 +22227,7 @@ geographic analysis.
 
     <div style="margin-top:18px;">
 
-      <label>
+      <div class="profile-field"><div class="profile-field"><div class="profile-field"><div class="profile-field"><div class="profile-field"><label>
         Username
       </label>
 
@@ -22336,7 +22336,7 @@ geographic analysis.
           Western
         </option>
 
-      </select>
+      </select></div></div></div></div></div>
 
    <h3
   style="
@@ -22666,6 +22666,12 @@ geographic analysis.
 
 
 <style>
+/* My Profile: compact two-column field layout. */
+#profileModal > .modal-content > div[style*="margin-top:18px"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:2px;}
+#profileModal .profile-field{min-width:0;}
+#profileModal .profile-field input,#profileModal .profile-field select{width:100%;}
+#profileModal #profileFirstLoginMessage,#profileModal h3,#profileModal #myInstructorRequestsList,#profileModal #ndowAutomationConsentSection,#profileModal #profileMessage{grid-column:1 / -1;}
+@media(max-width:600px){#profileModal > .modal-content > div[style*="margin-top:18px"]{grid-template-columns:1fr;}}
 /* My Profile: compact, low-chrome, single-line field treatment. */
 #profileModal > .modal-content{
   width:min(760px,94vw) !important;
