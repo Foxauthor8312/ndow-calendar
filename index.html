@@ -15724,8 +15724,8 @@ if(greeting){
 
   const displayName = user.full_name || user.username || user.email || 'User';
   const yearOptions = Array.from(
-    { length: Math.max(1, new Date().getFullYear() - 2015 + 1) },
-    (_, index) => new Date().getFullYear() - index
+    { length: Math.max(1, new Date().getFullYear() + 5 - 2015 + 1) },
+    (_, index) => new Date().getFullYear() + 5 - index
   ).map(year => `<option value="${year}" ${year === dashboardYear ? 'selected' : ''}>${year}</option>`).join('');
 
   greeting.innerHTML = `
