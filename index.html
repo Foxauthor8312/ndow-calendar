@@ -16132,6 +16132,20 @@ ${comparisonHtml}
 
   <button
     class="admin-button dashboard-tool-button"
+    onclick="openSystemConsole()"
+    title="Open system diagnostics, synchronization status, and technical information."
+  >
+    <span class="dashboard-button-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m4 17 6-5-6-5"/>
+        <path d="M12 19h8"/>
+      </svg>
+    </span>
+    <span>System Console</span>
+  </button>
+
+  <button
+    class="admin-button dashboard-tool-button"
     onclick="showInstructorImportModal()"
     title="Import instructor records into the NDOW Volunteer Portal."
   >
@@ -17434,10 +17448,6 @@ async function loadPublicConfig() {
 }
 
 async function runInstructorAssignmentUpdate() {
-  if (!confirm('Use this only if your name is missing from an event in the calendar but you know you are already listed as an instructor for that event in NDOW. Start the instructor refresh now?')) {
-    return;
-  }
-
   const button = document.querySelector('button[onclick="runInstructorAssignmentUpdate();"]') ||
     document.querySelector('button[onclick="runInstructorAssignmentUpdate()"]');
   const panel = document.getElementById('instructorAssignmentProgress');
