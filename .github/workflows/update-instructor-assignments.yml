@@ -2,6 +2,11 @@ name: Update Instructor Assignments
 
 on:
   workflow_dispatch:
+    inputs:
+      progressId:
+        description: Temporary progress tracking ID
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -26,6 +31,8 @@ jobs:
         env:
           NDOW_EMAIL: ${{ secrets.NDOW_EMAIL }}
           NDOW_PASSWORD: ${{ secrets.NDOW_PASSWORD }}
+          INSTRUCTOR_PROGRESS_ID: ${{ inputs.progressId }}
+          PROGRESS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node instructor-roster-update.cjs
 
       - name: Commit Updated Instructor Assignments
