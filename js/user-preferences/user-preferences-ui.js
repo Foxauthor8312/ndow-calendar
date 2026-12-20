@@ -287,6 +287,19 @@ function createUserPreferencesModal(){
         </div>
 
 
+        <!-- REPORTING YEAR -->
+
+        <div style="margin-bottom:18px;">
+          <label for="userPreferenceReportingYear" style="display:block;margin-bottom:6px;font-size:12px;font-weight:600;color:#19304B;">
+            Default Reporting Year
+          </label>
+          <select id="userPreferenceReportingYear" style="width:100%;padding:8px;border:1px solid #DBE3EC;border-radius:6px;font-size:12px;"></select>
+          <div style="margin-top:5px;font-size:11px;line-height:1.4;color:#64748B;">
+            Used as the default year for dashboard and reporting views. Available years begin in 2026 and extend five years ahead automatically.
+          </div>
+        </div>
+
+
         <!-- EVENT FILTERS -->
 
         <div
@@ -517,6 +530,30 @@ function createUserPreferencesModal(){
       }
     );
 
+
+  /*
+  -----------------------------------------------
+  Reporting Year
+  -----------------------------------------------
+  */
+  const reportingYear = document.getElementById('userPreferenceReportingYear');
+  if(reportingYear){
+    const currentYear = new Date().getFullYear();
+    const options = [];
+    for(let year = currentYear + 5; year >= 2026; year--){
+      options.push(`<option value="${year}">${year}</option>`);
+    }
+    reportingYear.innerHTML = options.join('');
+    reportingYear.value = String(getUserPreferences?.().reporting_year || currentYear);
+    reportingYear.addEventListener('change', async event => {
+      const preferences = getUserPreferences();
+      preferences.reporting_year = Number(event.target.value);
+      setUserPreferences(preferences);
+      await persistUserPreferences();
+      const dashboardSelect = document.getElementById('dashboardYearSelect');
+      if(dashboardSelect) dashboardSelect.value = event.target.value;
+    });
+  }
 
   /*
   -----------------------------------------------
@@ -900,6 +937,17 @@ function openUserPreferencesModal(){
   }
 
 
+  const reportingYear = document.getElementById('userPreferenceReportingYear');
+  if(reportingYear){
+    const currentYear = new Date().getFullYear();
+    const options = [];
+    for(let year = currentYear + 5; year >= 2026; year--){
+      options.push(`<option value="${year}">${year}</option>`);
+    }
+    reportingYear.innerHTML = options.join('');
+    reportingYear.value = String(getUserPreferences?.().reporting_year || currentYear);
+  }
+
   buildUserPreferenceCategories();
 
 
@@ -1189,7 +1237,10 @@ async function resetUserCalendarPreferences(){
         currentDate.getFullYear(),
 
       calendar_month:
-        currentDate.getMonth()
+        currentDate.getMonth(),
+
+      reporting_year:
+        new Date().getFullYear()
 
     });
 
