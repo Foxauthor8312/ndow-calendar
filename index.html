@@ -22666,58 +22666,91 @@ geographic analysis.
 
 
 <style>
-/* Compact My Profile layout: reduce vertical scrolling and use the available width. */
+/* My Profile: compact, low-chrome, single-line field treatment. */
 #profileModal > .modal-content{
   width:min(760px,94vw) !important;
   max-width:760px !important;
   max-height:88vh !important;
-  padding:14px 18px !important;
+  padding:12px 18px !important;
+  font-size:11px !important;
 }
 #profileModal #profileModalTitle{
-  margin:0 42px 8px 0;
-  font-size:21px;
+  margin:0 42px 7px 0;
+  font-size:17px;
   line-height:1.2;
 }
 #profileModal > .modal-content > div[style*="margin-top:18px"]{
-  margin-top:8px !important;
+  margin-top:6px !important;
 }
 #profileModal label{
-  font-size:12px;
-  line-height:1.25;
+  display:block;
+  font-size:10px !important;
+  line-height:1.15;
+  color:#475569;
 }
 #profileModal input:not([type="hidden"]):not([type="checkbox"]),
 #profileModal select{
-  min-height:34px;
-  padding:6px 9px !important;
-  margin-top:3px !important;
-  margin-bottom:7px !important;
-  font-size:13px;
+  display:block;
+  width:100%;
+  min-height:23px !important;
+  height:23px !important;
+  padding:1px 3px !important;
+  margin:1px 0 5px !important;
+  border:0 !important;
+  border-bottom:1px solid #AEBBC9 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  font-size:11px !important;
+  line-height:1.2;
+  color:#1F2937;
+}
+#profileModal input:focus,
+#profileModal select:focus{
+  outline:none;
+  border-bottom:2px solid #589FD6 !important;
+}
+#profileModal input[readonly]{
+  color:#64748B !important;
 }
 #profileModal h3{
-  margin-top:12px !important;
-  margin-bottom:6px !important;
-  font-size:15px;
+  margin-top:9px !important;
+  margin-bottom:4px !important;
+  font-size:12px !important;
 }
 #profileModal #myInstructorRequestsList{
-  max-height:160px !important;
-  margin-top:6px !important;
-  margin-bottom:10px !important;
+  max-height:125px !important;
+  margin:4px 0 7px !important;
+  font-size:10px !important;
 }
 #profileModal #ndowAutomationConsentSection{
-  margin-top:12px !important;
-  padding:10px !important;
+  margin-top:9px !important;
+  padding:8px !important;
+}
+#profileModal #ndowAutomationConsentSection h3{
+  font-size:12px !important;
+}
+#profileModal #ndowAutomationConsentSection div{
+  font-size:10px !important;
 }
 #profileModal #ndowCredentialSetup{
-  margin-top:8px !important;
+  margin-top:6px !important;
 }
 #profileModal button:not(.modal-close){
-  margin-top:7px !important;
+  padding:5px 9px !important;
+  font-size:10px !important;
+  margin-top:5px !important;
+}
+#profileModal .modal-close{
+  width:28px;
+  height:28px;
+  font-size:17px;
 }
 @media(max-width:650px){
   #profileModal > .modal-content{
     width:96vw !important;
     max-height:92vh !important;
-    padding:12px !important;
+    padding:10px !important;
   }
 }
 </style>
