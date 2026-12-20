@@ -38,6 +38,29 @@ function validRoster(rows) {
 
   let updated = 0;
   let skipped = 0;
+  let processed = 0;
+  const progressId = process.env.INSTRUCTOR_PROGRESS_ID || '';
+  const progressUrl = 'https://ndow-calendar-server.onrender.com/api/instructor-assignment-update-progress';
+  async function reportProgress() {
+    const payload = {
+      progressId, total: targets.length, processed, updated, skipped,
+      percent: targets.length ? Math.round(processed / targets.length * 100) : 100,
+      status: 'running'
+    };
+    console.log('INSTRUCTOR_PROGRESS ' + JSON.stringify(payload));
+    if (!progressId || !process.env.PROGRESS_TOKEN) return;
+    try {
+      await fetch(progressUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-progress-token': process.env.PROGRESS_TOKEN },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(5000)
+      });
+    } catch (error) {
+      console.warn('Progress report could not reach calendar server:', error.message);
+    }
+  }
+  await reportProgress();
 
   try {
     const page = await browser.newPage();
@@ -92,10 +115,9 @@ function validRoster(rows) {
     }
 
     for (const event of targets) {
-      const instructorUrl = event.instructorUrl ||
+        const instructorUrl = event.instructorUrl ||
         String(event.url).replace(/\/$/, '') + '/event_instructors';
 
-      try {
         const response = await page.goto(instructorUrl, { waitUntil: 'domcontentloaded' });
 
         // NDOW only exposes an event's instructor roster to accounts assigned
@@ -157,6 +179,9 @@ function validRoster(rows) {
       } catch (error) {
         skipped++;
         console.warn('PRESERVED EXISTING ROSTER: scrape failed', event.id, error.message);
+      } finally {
+        processed++;
+        await reportProgress();
       }
     }
 
