@@ -3,7 +3,7 @@ const puppeteer = require('puppeteer');
 
 const EVENTS_PATH = 'events.json';
 const BASE_URL = 'https://nevada.events.licensing.app';
-const CUTOFF_DAYS = 15;
+const CUTOFF_DAYS = 7;
 
 function validRoster(rows) {
   if (!Array.isArray(rows) || rows.length === 0) return false;
