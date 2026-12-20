@@ -105,9 +105,13 @@ function validRoster(rows) {
           return /access denied|not authorized|unauthorized|forbidden|you do not have permission|not permitted to view/.test(text);
         }).catch(() => false);
 
-        if ([401, 403].includes(response?.status()) || accessDenied) {
+        const requestedPath = new URL(instructorUrl).pathname.replace(/\/$/, '');
+        const landedPath = new URL(page.url()).pathname.replace(/\/$/, '');
+        const redirectedAway = landedPath !== requestedPath;
+
+        if ([401, 403].includes(response?.status()) || accessDenied || redirectedAway) {
           skipped++;
-          console.log('SKIPPED INSTRUCTOR ROSTER: current NDOW account is not authorized for event', event.id);
+          console.log('SKIPPED INSTRUCTOR ROSTER: current NDOW account cannot access event roster', event.id);
           continue;
         }
 
