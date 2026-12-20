@@ -9134,28 +9134,47 @@ async function calculateRoute(){
 
 function attachHoursCalculations(){
 
-  [
-    'hoursStart',
-    'hoursEnd',
-    'hoursBreak'
-  ].forEach(id => {
+  ['hoursStart','hoursEnd'].forEach(id => {
 
-    const el =
-      document.getElementById(id);
-
+    const el = document.getElementById(id);
     if(!el) return;
 
-    el.addEventListener(
-      'input',
-      calculateHours
-    );
+    const updateTimes = () => {
+      setSuggestedBreakHours();
+      calculateHours();
+    };
 
-    el.addEventListener(
-      'change',
-      calculateHours
-    );
+    el.addEventListener('input', updateTimes);
+    el.addEventListener('change', updateTimes);
 
   });
+
+  const breakSelect = document.getElementById('hoursBreak');
+
+  if(breakSelect){
+    breakSelect.addEventListener('input', calculateHours);
+    breakSelect.addEventListener('change', calculateHours);
+  }
+
+}
+
+function setSuggestedBreakHours(){
+
+  const start = document.getElementById('hoursStart')?.value;
+  const end = document.getElementById('hoursEnd')?.value;
+  const breakSelect = document.getElementById('hoursBreak');
+
+  if(!start || !end || !breakSelect) return;
+
+  const startDate = new Date(`2000-01-01T${start}`);
+  const endDate = new Date(`2000-01-01T${end}`);
+
+  if(endDate <= startDate) return;
+
+  const elapsedHours = (endDate - startDate) / 3600000;
+  const requiredBreakHours = Math.floor(elapsedHours / 6) * 0.5;
+
+  breakSelect.value = String(requiredBreakHours);
 
 }
 	
@@ -9218,15 +9237,9 @@ function calculateHours(){
 
   }
 
- // ==========================================================
-// 2026-07-11
-// Calculate total volunteer hours.
-//
-// Total Volunteer Hours =
-// (Event Time + Travel Time) - Break Time
-// ==========================================================
-
-const eventHours =
+// Departure-to-return time already includes travel.
+// Map travel time is tracked separately and is not added again.
+const elapsedHours =
   (endDate - startDate) / 3600000;
 
 const travelHours =
@@ -9237,8 +9250,7 @@ const travelHours =
   );
 
 const totalHours =
-  eventHours +
-  travelHours -
+  elapsedHours -
   breakHours;
 
 if(totalHours <= 0){
@@ -9254,16 +9266,8 @@ const value =
   totalHours *
   SERVICE_VALUE_RATE;
 
-// ==========================================================
-// 2026-07-11
-// Display Volunteer Time Summary.
-//
-// NDOW Total Volunteer Hours are calculated as:
-//
-// (Event Time + Travel Time) - Break Time
-//
-// All hours are displayed to two decimal places.
-// ==========================================================
+// Display elapsed time, map travel tracking, break deduction,
+// and the resulting reportable volunteer-hour total.
 
 summary.innerHTML = `
 
@@ -9272,8 +9276,8 @@ summary.innerHTML = `
 ">
 
 <div>
-    Event Time:
-    <strong>${eventHours.toFixed(2)}</strong>
+    Departure-to-Return Time:
+    <strong>${elapsedHours.toFixed(2)}</strong>
 </div>
 
 <div>
@@ -14945,8 +14949,8 @@ const sumFields = (sourceRows, fields) => {
 };
 const portalByKey = sumFields(portalRecords, ['volunteer_hours','break_minutes','travel_hours','mileage','service_value']);
 const ndowByKey = sumFields(ndowRecords, ['volunteer_hours','break_minutes','travel_hours','mileage']);
-const calendarGrandTotal = portalRecords.reduce((sum, row) => sum + Number(row.volunteer_hours || 0) + Number(row.travel_hours || 0), 0);
-const ndowGrandTotal = ndowRecords.reduce((sum, row) => sum + Number(row.volunteer_hours || 0) + Number(row.travel_hours || 0), 0);
+const calendarGrandTotal = portalRecords.reduce((sum, row) => sum + Number(row.volunteer_hours || 0), 0);
+const ndowGrandTotal = ndowRecords.reduce((sum, row) => sum + Number(row.volunteer_hours || 0), 0);
 const totalDifference = calendarGrandTotal - ndowGrandTotal;
 const fmt = value => value === null || value === undefined ? '—' : Number(value).toFixed(2);
 const safeText = value => String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');
@@ -15001,8 +15005,8 @@ comparisonRecords.forEach(record => {
     monthTotals.ndowMiles += Number(ndow.mileage || 0);
   }
   if (portal && ndow) {
-    monthTotals.difference += Number(portal.volunteer_hours || 0) + Number(portal.travel_hours || 0)
-      - Number(ndow.volunteer_hours || 0) - Number(ndow.travel_hours || 0);
+    monthTotals.difference += Number(portal.volunteer_hours || 0)
+      - Number(ndow.volunteer_hours || 0);
     monthTotals.comparable++;
   }
   const dateLabel = record.event_date ? new Date(record.event_date + 'T00:00:00').toLocaleDateString('en-US', { month:'2-digit', day:'2-digit', year:'numeric' }) : 'Date unknown';
@@ -15075,7 +15079,7 @@ rows += `<tr style="font-weight:700;border-top:2px solid #19304B;background:#f1f
   <td style="padding:8px;">Portal total: ${calendarGrandTotal.toFixed(2)}<br>NDOW total: ${ndowGrandTotal.toFixed(2)}</td>
 </tr></tbody></table></div>
 <div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border-left:3px solid #f59e0b;border-radius:4px;font-size:11px;color:#92400e;">
-  Work, break, travel, mileage, and service value are shown separately for each source. A dash means that source has no matching event/date record; it is not treated as zero. Total Δ compares work plus travel hours. Verify source records before making year-end award decisions.
+  Work, break, travel, mileage, and service value are shown separately for each source. A dash means that source has no matching event/date record; it is not treated as zero. Total Δ compares reported volunteer hours; travel is already included in those hours. Verify source records before making year-end award decisions.
 </div>`;
 
 let programHtml = `
