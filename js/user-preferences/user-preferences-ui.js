@@ -27,35 +27,16 @@ function initializeUserPreferencesUI(){
   }
 
 
-  const myEvents =
-    document.getElementById(
-      'myEventsOnly'
+  const profileLeftColumn =
+    document.querySelector(
+      '#profileModal .profile-left-column'
     );
 
-
-  if(!myEvents){
-
+  if(!profileLeftColumn){
     console.warn(
-      'User Preferences UI: myEventsOnly not found.'
+      'User Preferences UI: profile area not found.'
     );
-
     return;
-
-  }
-
-
-  const myEventsLabel =
-    myEvents.closest('label');
-
-
-  if(!myEventsLabel){
-
-    console.warn(
-      'User Preferences UI: My Events label not found.'
-    );
-
-    return;
-
   }
 
 
@@ -76,7 +57,7 @@ function initializeUserPreferencesUI(){
     'button';
 
   button.title =
-    'Choose and manage your saved calendar preferences.';
+    'Manage your personal settings, reporting, and calendar preferences.';
 
   button.innerHTML =
     '⚙ Preferences';
@@ -119,10 +100,13 @@ function initializeUserPreferencesUI(){
     openUserPreferencesModal;
 
 
-  myEventsLabel.insertAdjacentElement(
-    'afterend',
-    button
-  );
+  button.style.margin = '12px 0 0';
+  button.style.width = '100%';
+  button.style.height = '30px';
+  button.style.textAlign = 'left';
+  button.innerHTML = '⚙ Preferences';
+
+  profileLeftColumn.appendChild(button);
 
 
   /*
@@ -209,7 +193,7 @@ function createUserPreferencesModal(){
               color:#19304B;
             "
           >
-            Calendar Preferences
+            Preferences
           </div>
 
           <div
