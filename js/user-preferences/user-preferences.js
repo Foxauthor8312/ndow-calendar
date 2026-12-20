@@ -16,7 +16,9 @@ let userPreferences = {
 
   calendar_year: null,
 
-  calendar_month: null
+  calendar_month: null,
+
+  reporting_year: new Date().getFullYear()
 
 };
 
@@ -82,7 +84,15 @@ function setUserPreferences(
         preferences.calendar_month
       )
         ? preferences.calendar_month
-        : null
+        : null,
+
+    reporting_year: (() => {
+      const currentYear = new Date().getFullYear();
+      const year = Number(preferences.reporting_year);
+      return Number.isInteger(year) && year >= 2026 && year <= currentYear + 5
+        ? year
+        : currentYear;
+    })()
 
   };
 
