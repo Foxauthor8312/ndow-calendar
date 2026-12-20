@@ -109,7 +109,7 @@ function validRoster(rows) {
           } catch {
             return false;
           }
-        }, { timeout: 20000 });
+        }, { timeout: 6000 });
 
         const roster = await page.evaluate(() => {
           const node = document.querySelector(
