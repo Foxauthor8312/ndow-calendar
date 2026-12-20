@@ -3099,26 +3099,6 @@ async function submitForgotPin(){
 
     </label>
 
-    <button
-      type="button"
-      onclick="openNdowSyncMessage()"
-            title="Synchronize your NDOW instructor assignments and optionally retrieve your NDOW volunteer hours.""
-      style="
-        margin-left:8px;
-        padding:5px 9px;
-        border:1px solid #CBD5E1;
-        border-radius:6px;
-        background:#FFFFFF;
-        color:#19304B;
-        font-size:11px;
-        font-weight:600;
-        cursor:pointer;
-        white-space:nowrap;
-      "
-    >
-      ↻ Sync NDOW
-    </button>
-
   </div>
 
 </div>
@@ -16038,6 +16018,19 @@ ${comparisonHtml}
       </svg>
     </span>
     <span>Event Map</span>
+  </button>
+
+  <button class="admin-button dashboard-tool-button"
+    onclick="openNdowSyncMessage();"
+    title="Synchronize your NDOW instructor assignments and optionally retrieve your NDOW volunteer hours. A sync passcode is required before NDOW login can begin.">
+    <span class="dashboard-button-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 7v5h-5"/>
+        <path d="M4 17v-5h5"/>
+        <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/>
+      </svg>
+    </span>
+    <span>Sync NDOW</span>
   </button>
 
   <button class="admin-button dashboard-tool-button"
