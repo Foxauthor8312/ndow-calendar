@@ -14767,7 +14767,7 @@ async function loadInstructorTimeReport(){
 
     const response =
       await fetch(
-        'https://ndow-calendar-server.onrender.com/api/reports/instructor-time',
+        'https://ndow-calendar-server.onrender.com/api/reports/instructor-time?year=' + encodeURIComponent(getUserPreferences?.().reporting_year || new Date().getFullYear()),
         {
           headers:{
             Authorization:
@@ -14824,7 +14824,7 @@ const reportDate =
   );
 
 const reportYear =
-  now.getFullYear();
+  Number(getUserPreferences?.().reporting_year || now.getFullYear());
 
 const reportId =
   `ITR-${reportYear}-${String(
@@ -16043,7 +16043,7 @@ ${comparisonHtml}
 
   <button class="admin-button dashboard-tool-button"
     onclick="openNdowSyncMessage();"
-    title="Synchronize your NDOW instructor assignments and optionally retrieve your NDOW volunteer hours. A sync passcode is required before NDOW login can begin.">
+    title="Synchronize your NDOW instructor assignments and optionally retrieve your NDOW volunteer hours. Uses encrypted saved NDOW credentials when YES consent is enabled and credentials are stored; otherwise enter them manually. A sync passcode is always required.">
     <span class="dashboard-button-icon">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 7v5h-5"/>
