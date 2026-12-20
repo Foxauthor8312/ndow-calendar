@@ -56,12 +56,39 @@ function validRoster(rows) {
     });
 
     if (await page.$('input[type="password"]')) {
-      await page.type('input[type="email"]', process.env.NDOW_EMAIL);
-      await page.type('input[type="password"]', process.env.NDOW_PASSWORD);
-      await Promise.all([
-        page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
-        page.click('button[type="submit"]')
-      ]);
+      const emailInput = await page.$('input[type="email"], input[name="email"], input[autocomplete="username"]');
+      const passwordInput = await page.$('input[type="password"]');
+      if (!emailInput || !passwordInput) {
+        throw new Error('NDOW login form fields were not found.');
+      }
+
+      await emailInput.type(process.env.NDOW_EMAIL);
+      await passwordInput.type(process.env.NDOW_PASSWORD);
+
+      // NDOW's login page does not always render a button[type="submit"].
+      // Submit the actual form instead of relying on a specific button markup.
+      const submitted = await page.evaluate(() => {
+        const form = document.querySelector('form');
+        if (!form) return false;
+        if (typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        } else {
+          form.submit();
+        }
+        return true;
+      });
+
+      if (!submitted) {
+        await passwordInput.press('Enter');
+      }
+
+      await page.waitForFunction(
+        () => !document.querySelector('input[type="password"]'),
+        { timeout: 60000 }
+      ).catch(async () => {
+        const pageText = await page.evaluate(() => document.body?.innerText || '');
+        throw new Error('NDOW login did not complete. ' + pageText.slice(0, 300));
+      });
     }
 
     for (const event of targets) {
