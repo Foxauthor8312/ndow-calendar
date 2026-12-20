@@ -16544,6 +16544,37 @@ function renderSystemConsole(){
   Update Rosters
 </button>
 
+<button
+  type="button"
+  onclick="runInstructorAssignmentUpdate()"
+  style="
+    background:#19304B;
+    border:1px solid #589FD6;
+    color:white;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    margin-left:10px;
+  "
+>
+  Update Instructors
+</button>
+
+<div
+  id="instructorAssignmentProgress"
+  style="
+    display:none;
+    margin-top:12px;
+    padding:12px;
+    background:#F8FAFC;
+    border:1px solid #DBE3EC;
+    border-radius:6px;
+    color:#19304B;
+    font-size:13px;
+  "
+></div>
+
 <div
   id="rosterUpdateProgress"
   style="
@@ -17385,6 +17416,50 @@ async function loadPublicConfig() {
     publicConfig
   );
 
+}
+
+async function runInstructorAssignmentUpdate() {
+  if (!confirm('Update the complete instructor assignments from NDOW now? This does not run the calendar scrape or student-roster update.')) {
+    return;
+  }
+
+  const panel = document.getElementById('instructorAssignmentProgress');
+  if (panel) {
+    panel.style.display = 'block';
+    panel.style.color = '#19304B';
+    panel.textContent = 'Starting instructor assignment update...';
+  }
+
+  try {
+    const response = await fetch(
+      'https://ndow-calendar-server.onrender.com/api/run-instructor-assignment-update',
+      { method: 'POST' }
+    );
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || 'Unable to start instructor assignment update.');
+    }
+
+    if (panel) {
+      panel.innerHTML = `
+        <strong style="color:#166534;">Instructor assignment update started.</strong>
+        <div style="margin-top:5px;">
+          NDOW instructor lists are being refreshed. Existing rosters are preserved whenever NDOW returns incomplete data.
+        </div>
+        <div style="margin-top:7px;">
+          <a href="${result.workflowUrl}" target="_blank" rel="noopener noreferrer"
+             style="color:#2563eb;font-weight:600;">View instructor update in GitHub Actions</a>
+        </div>
+      `;
+    }
+  } catch (error) {
+    console.error('Instructor assignment update start failed:', error);
+    if (panel) {
+      panel.textContent = 'Could not start instructor update: ' + error.message;
+      panel.style.color = '#b91c1c';
+    }
+    alert('Instructor assignment update could not be started: ' + error.message);
+  }
 }
 
 async function runRosterUpdate() {
