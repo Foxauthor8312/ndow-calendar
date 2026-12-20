@@ -50,3 +50,11 @@ jobs:
           # keep this run's refreshed instructor assignments if that file conflicts.
           git pull --rebase --autostash -X theirs origin main
           git push
+
+      - name: Refresh student rosters after instructor assignments
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NDOW_EMAIL: ${{ secrets.NDOW_EMAIL }}
+          NDOW_PASSWORD: ${{ secrets.NDOW_PASSWORD }}
+        run: node roster-update.cjs
