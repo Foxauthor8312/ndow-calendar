@@ -71,7 +71,7 @@ jobs:
 
           git push origin main
 
-      # The first daily event scrape (1:15 AM Pacific) also refreshes
+      # The first daily event scrape (1:15 AM PST / 2:15 AM PDT) also refreshes
       # instructor assignments, then student rosters. Later event scrapes
       # leave assignments alone; the regular roster schedule continues.
       - name: Refresh instructor assignments for morning run
