@@ -115,6 +115,7 @@ function validRoster(rows) {
     }
 
     for (const event of targets) {
+      try {
         const instructorUrl = event.instructorUrl ||
         String(event.url).replace(/\/$/, '') + '/event_instructors';
 
