@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T14:29:37.916Z",
+  "lastUpdated": "2026-12-20T19:18:25.831Z",
   "metrics": {
     "finalEvents": 778
   },
@@ -30514,13 +30514,23 @@
           "name": "Barry Mattison",
           "role": "ASSISTANT",
           "email": "lvrcav8tr@gmail.com",
-          "customerId": "4017707"
+          "customerId": "4017707",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         },
         {
           "name": "Lauren MacLeod",
           "role": "PRIMARY",
           "email": "laurenmacleod12@gmail.com",
-          "customerId": "3214827"
+          "customerId": "3214827",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         }
       ],
       "ndowResults": [
@@ -30568,13 +30578,23 @@
           "name": "Barry Mattison",
           "role": "ASSISTANT",
           "email": "lvrcav8tr@gmail.com",
-          "customerId": "4017707"
+          "customerId": "4017707",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         },
         {
           "name": "Lauren MacLeod",
           "role": "PRIMARY",
           "email": "laurenmacleod12@gmail.com",
-          "customerId": "3214827"
+          "customerId": "3214827",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         }
       ],
       "ndowResults": [
@@ -30755,40 +30775,15 @@
       "url": "https://nevada.events.licensing.app/dashboard/em/assigned_events/5095",
       "instructors": [
         {
-          "name": "Keith Roether",
-          "role": "ASSISTANT",
-          "email": "tufracer@msn.com",
-          "customerId": "4269442"
-        },
-        {
-          "name": "Jackie Brooks",
-          "role": "ASSISTANT",
-          "email": "jbwwnam70.71@gmail.com",
-          "customerId": "562293"
-        },
-        {
-          "name": "Charles Smale",
-          "role": "ASSISTANT",
-          "email": "charlessmale@yahoo.com",
-          "customerId": "4180265"
-        },
-        {
-          "name": "Barry Mattison",
-          "role": "ASSISTANT",
-          "email": "lvrcav8tr@gmail.com",
-          "customerId": "4017707"
-        },
-        {
-          "name": "Grace Friedmann",
-          "role": "ASSISTANT",
-          "email": "grace.friedmann@ndow.org",
-          "customerId": "4293527"
-        },
-        {
-          "name": "Richard Raby",
+          "name": "Richard A Raby",
           "role": "PRIMARY",
-          "email": "raraby96707@yahoo.com",
-          "customerId": "1719204"
+          "email": "",
+          "customerId": "",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         }
       ],
       "ndowResults": [],
@@ -34054,49 +34049,89 @@
           "name": "Michelle Lopez",
           "role": "ASSISTANT",
           "email": "michelleflopez98@gmail.com",
-          "customerId": "1785689"
+          "customerId": "1785689",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         },
         {
           "name": "Claire Clarke",
           "role": "ASSISTANT",
           "email": "claire11clarke@gmail.com",
-          "customerId": "1768143"
+          "customerId": "1768143",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         },
         {
           "name": "Ayo Babalola",
           "role": "ASSISTANT",
           "email": "ayo.babalola@ndow.org",
-          "customerId": "4293464"
+          "customerId": "4293464",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         },
         {
           "name": "Jordan Terry",
           "role": "ASSISTANT",
           "email": "jordan.terry@ndow.org",
-          "customerId": "4293551"
+          "customerId": "4293551",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         },
         {
           "name": "Grace Friedmann",
           "role": "ASSISTANT",
           "email": "grace.friedmann@ndow.org",
-          "customerId": "4293527"
+          "customerId": "4293527",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         },
         {
           "name": "Jeanette Bennett",
           "role": "ASSISTANT",
           "email": "dena.minnie70@gmail.com",
-          "customerId": "4273613"
+          "customerId": "4273613",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         },
         {
           "name": "Barry Mattison",
           "role": "ASSISTANT",
           "email": "lvrcav8tr@gmail.com",
-          "customerId": "4017707"
+          "customerId": "4017707",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         },
         {
           "name": "Lauren MacLeod",
           "role": "PRIMARY",
           "email": "laurenmacleod12@gmail.com",
-          "customerId": "3214827"
+          "customerId": "3214827",
+          "bio": "",
+          "image": "",
+          "specialties": [],
+          "links": {},
+          "enrichment": {}
         }
       ],
       "ndowResults": [
