@@ -2,7 +2,11 @@
 
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">	 
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19304B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/x-icon" href="images/ndow-instructor-48x48.ico">
+<link rel="apple-touch-icon" href="images/ndow-instructor-128x128.ico">
 <meta charset="UTF-8"> 
 <link
   rel="stylesheet"
@@ -25628,6 +25632,13 @@ window.closeEventMap = closeEventMap;
 window.renderEventMapMarkers = renderEventMapMarkers;
 window.fitEventMap = fitEventMap;
 
+// Register the installable application service worker.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .catch(error => console.warn('Application worker registration failed:', error));
+  });
+}
 
 </script>
 </body>
