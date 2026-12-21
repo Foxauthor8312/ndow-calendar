@@ -22449,7 +22449,18 @@ geographic analysis.
 
 <style>
 #profileModal > .modal-content{width:min(900px,94vw)!important;max-width:900px!important;height:auto!important;max-height:calc(100vh - 48px)!important;padding:14px 18px!important;font-size:11px!important;}
-#profileModal #profileModalTitle{font-size:17px;margin:0 42px 8px 0;}
+#profileModal #profileModalTitle{
+  display:block;
+  box-sizing:border-box;
+  background:#19304B;
+  color:#FFFFFF !important;
+  font-size:15px !important;
+  font-weight:600;
+  line-height:20px;
+  padding:6px 12px;
+  margin:-14px -18px 10px !important;
+  border-radius:8px 8px 0 0;
+}
 #profileModal .profile-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:8px;}
 #profileModal .profile-left-column,#profileModal .profile-right-column{min-width:0;}
 #profileModal .profile-field{min-width:0;margin:0 0 7px;}
