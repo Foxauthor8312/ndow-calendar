@@ -23421,6 +23421,11 @@ function toggleCountyView(){
 		
 function renderGeoRegionAnalysis(region){
 
+  const yearSelect = document.getElementById('geoYearSelect');
+  if(yearSelect && yearSelect.options.length <= 1){
+    initializeGeoYearFilter();
+  }
+
   const container =
     document.getElementById(
       'geoRegionDetails'
@@ -23865,6 +23870,11 @@ function showAnalyticsCategoryEvents(category, region) {
 }
 
 		function renderCountyAnalysis(){
+
+  const yearSelect = document.getElementById('geoYearSelect');
+  if(yearSelect && yearSelect.options.length <= 1){
+    initializeGeoYearFilter();
+  }
 
   const county =
     document.getElementById(
